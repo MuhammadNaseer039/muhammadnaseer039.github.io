@@ -1,109 +1,2115 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090b14" />
-  <meta name="description" content="Muhammad Naseer — Software Developer specializing in ASP.NET Core, Angular, and SQL Server." />
-  <title>Muhammad Naseer | Software Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta charset="utf-8" />
+  <meta content="width=device-width,initial-scale=1" name="viewport" />
+  <title>Muhammad Naseer — Software Developer</title>
+  <meta content="Muhammad Naseer, full-stack software developer in Pakistan." name="description" />
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: #faf9fc;
+      color: #181722;
+      font-family: Inter, Arial, sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #faf9fce8;
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 6%;
+      border-bottom: 1px solid #eae8ef
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -1.5px
+    }
+
+    .brand span,
+    .accent {
+      color: #7139d8
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      font-size: 14px
+    }
+
+    nav a:hover {
+      color: #7139d8
+    }
+
+    .status {
+      font-size: 12px;
+      border: 1px solid #dedbe7;
+      border-radius: 30px;
+      padding: 9px 13px
+    }
+
+    .status:before {
+      content: '●';
+      color: #2a9b64;
+      margin-right: 7px
+    }
+
+    .story {
+      height: 165vh;
+      position: relative
+    }
+
+    .hero {
+      height: calc(100svh - 75px);
+      min-height: 590px;
+      position: sticky;
+      top: 75px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 85% 45%, #e9e2f8, transparent 55%), #faf9fc
+    }
+
+    .intro {
+      position: absolute;
+      left: 6%;
+      top: 18%;
+      width: 49%;
+      z-index: 5
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #686477;
+      font-weight: 700
+    }
+
+    h1 {
+      font-size: clamp(40px, 5.1vw, 82px);
+      line-height: 1.04;
+      letter-spacing: -.065em;
+      margin: 22px 0
+    }
+
+    p {
+      line-height: 1.7;
+      color: #625e70
+    }
+
+    .intro p {
+      max-width: 510px;
+      font-size: 17px
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0
+    }
+
+    .btn {
+      display: inline-flex;
+      padding: 15px 22px;
+      border-radius: 10px;
+      background: #7139d8;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-3px)
+    }
+
+    .secondary {
+      background: white;
+      color: #24212e;
+      border: 1px solid #dedbe7
+    }
+
+    .stack {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #5d5869
+    }
+
+    .hand {
+      position: absolute;
+      right: -2%;
+      top: 0;
+      width: 51%;
+      z-index: 4;
+      pointer-events: none;
+      transform-origin: 100% 0;
+      will-change: transform
+    }
+
+    .fall {
+      position: absolute;
+      left: 59%;
+      top: 35%;
+      width: 30%;
+      height: 72px;
+      background: #fff;
+      border: 1px solid #eeeaf5;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      box-shadow: 0 15px 32px #34235b18;
+      will-change: transform;
+      z-index: 3
+    }
+
+    .fall i {
+      font-style: normal;
+      background: #eee8fc;
+      color: #7139d8;
+      border-radius: 10px;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      font-weight: 800
+    }
+
+    .fall small {
+      display: block;
+      color: #777;
+      font-size: 11px;
+      margin-bottom: 4px
+    }
+
+    .fall b {
+      font-size: 15px
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 22px;
+      left: 6%;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #777
+    }
+
+    .section {
+      padding: 100px 6%;
+      max-width: 1440px;
+      margin: auto;
+      scroll-margin-top: 80px
+    }
+
+    h2 {
+      font-size: clamp(32px, 4vw, 58px);
+      letter-spacing: -.05em;
+      line-height: 1.1;
+      margin: 16px 0 25px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px
+    }
+
+    .tile {
+      background: white;
+      border: 1px solid #e8e5ee;
+      border-radius: 20px;
+      padding: 30px;
+      transition: transform .25s, box-shadow .25s
+    }
+
+    .tile:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px #34235b12
+    }
+
+    .tile h3 {
+      font-size: 23px;
+      letter-spacing: -.04em
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 10px;
+      background: #f1edf8;
+      border-radius: 6px;
+      font-size: 12px;
+      margin: 3px
+    }
+
+    .project {
+      min-height: 250px
+    }
+
+    .num {
+      font: 12px monospace;
+      color: #7139d8
+    }
+
+    .contact {
+      background: #efebf7;
+      border-radius: 28px;
+      padding: 50px
+    }
+
+    footer {
+      padding: 25px 6%;
+      border-top: 1px solid #e8e5ee;
+      color: #777;
+      font-size: 13px
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    .menu {
+      display: none
+    }
+
+    @media(max-width:760px) {
+      header {
+        padding: 16px 5%
+      }
+
+      .brand {
+        font-size: 20px
+      }
+
+      nav {
+        display: none
+      }
+
+      .status {
+        font-size: 10px
+      }
+
+      .story {
+        height: 145vh
+      }
+
+      .hero {
+        top: 59px;
+        height: calc(100svh - 59px);
+        min-height: 620px
+      }
+
+      .intro {
+        top: 5%;
+        left: 5%;
+        width: 90%
+      }
+
+      h1 {
+        font-size: 42px;
+        margin: 12px 0
+      }
+
+      .intro p {
+        font-size: 14px;
+        margin: 8px 0
+      }
+
+      .buttons {
+        margin: 14px 0
+      }
+
+      .btn {
+        padding: 11px 14px
+      }
+
+      .hand {
+        top: 43%;
+        width: 67%;
+        right: -4%
+      }
+
+      .fall {
+        top: 61%;
+        left: 35%;
+        width: 57%;
+        height: 53px;
+        padding: 7px;
+        gap: 8px
+      }
+
+      .fall i {
+        width: 32px;
+        height: 32px
+      }
+
+      .fall b {
+        font-size: 12px
+      }
+
+      .fall small {
+        font-size: 9px
+      }
+
+      .hint {
+        bottom: 12px
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .section {
+        padding: 65px 5%
+      }
+
+      .contact {
+        padding: 25px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      .story {
+        height: auto
+      }
+
+      .hero {
+        position: relative;
+        top: 0
+      }
+
+      .fall,
+      .hand {
+        will-change: auto
+      }
+
+      .btn,
+      .tile {
+        transition: none
+      }
+    }
+  </style>
+  <style>
+    .lab {
+      padding: 90px 5%;
+      max-width: 1250px;
+      margin: auto
+    }
+
+    .lab h2 {
+      font-size: clamp(32px, 5vw, 58px);
+      letter-spacing: -.055em;
+      margin: 12px 0
+    }
+
+    .lab p {
+      color: #666477
+    }
+
+    .labtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 28px 0 16px
+    }
+
+    .lab button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid #e3dfef;
+      background: white;
+      border-radius: 10px;
+      padding: 10px 15px;
+      color: #343044
+    }
+
+    .lab button.active,
+    .lab button.primary {
+      background: #7041d8;
+      color: white;
+      border-color: #7041d8
+    }
+
+    .labframe {
+      border: 1px solid #e4e0ed;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 24px 70px #33205c12
+    }
+
+    .labbar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 15px 20px;
+      background: #faf9fc;
+      border-bottom: 1px solid #eeeaf4;
+      font-size: 12px
+    }
+
+    .labbar i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d7d1e3
+    }
+
+    .labbar span {
+      margin-left: auto;
+      color: #777
+    }
+
+    .labbody {
+      padding: 24px;
+      min-height: 350px;
+      animation: labin .45s ease both
+    }
+
+    .labgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px
+    }
+
+    .labtile {
+      border: 1px solid #eeeaf4;
+      border-radius: 14px;
+      padding: 16px;
+      background: #faf9fd
+    }
+
+    .labtile strong {
+      display: block;
+      font-size: 30px;
+      color: #29223e;
+      margin-top: 8px
+    }
+
+    .labrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid #eeeaf4
+    }
+
+    .labrow small {
+      color: #777
+    }
+
+    .labpill {
+      font-size: 12px;
+      background: #ede7ff;
+      color: #6941bd;
+      border-radius: 20px;
+      padding: 6px 10px
+    }
+
+    .labchart {
+      height: 100px;
+      display: flex;
+      align-items: end;
+      gap: 12px;
+      margin: 20px 0
+    }
+
+    .labchart i {
+      flex: 1;
+      background: linear-gradient(#a68af1, #e9e0ff);
+      border-radius: 6px 6px 0 0;
+      transform-origin: bottom;
+      animation: labgrow .8s ease both
+    }
+
+    .labchat {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      background: #f1eef8;
+      border-radius: 14px;
+      align-self: flex-start;
+      max-width: 85%;
+      overflow-wrap: anywhere
+    }
+
+    .bubble.mine {
+      align-self: flex-end;
+      background: #7041d8;
+      color: white
+    }
+
+    .labinput {
+      display: flex;
+      gap: 8px
+    }
+
+    .labinput input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ddd7ea;
+      border-radius: 10px;
+      font: inherit
+    }
+
+    .labflow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 45px 0
+    }
+
+    .labnode {
+      flex: 1;
+      min-width: 110px;
+      text-align: center;
+      padding: 24px 10px;
+      border: 1px solid #e6def8;
+      border-radius: 14px;
+      background: #f8f5ff;
+      transition: .3s
+    }
+
+    .labnode.lit {
+      background: #7041d8;
+      color: white;
+      transform: translateY(-5px)
+    }
+
+    .labstatus {
+      font-size: 13px;
+      color: #7041d8;
+      min-height: 24px
+    }
+
+    .labreveal {
+      animation: labin .6s ease both
+    }
+
+    @keyframes labin {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes labgrow {
+      from {
+        transform: scaleY(0)
+      }
+
+      to {
+        transform: scaleY(1)
+      }
+    }
+
+    @media(max-width:600px) {
+      .lab {
+        padding: 55px 5%
+      }
+
+      .labbody {
+        padding: 14px
+      }
+
+      .labgrid {
+        grid-template-columns: 1fr
+      }
+
+      .labtile strong {
+        font-size: 23px
+      }
+
+      .labflow {
+        gap: 5px
+      }
+
+      .labrow {
+        flex-wrap: wrap
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .lab * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+  <style>
+    .device-show {
+      padding: 110px 5% 0;
+      background: #f4f4f5;
+      text-align: center;
+      overflow: hidden;
+      position: relative
+    }
+
+    .device-show h2 {
+      font-size: clamp(36px, 5.5vw, 76px);
+      line-height: 1.03;
+      letter-spacing: -.065em;
+      margin: 16px auto;
+      max-width: 850px
+    }
+
+    .device-show p {
+      max-width: 600px;
+      margin: 20px auto
+    }
+
+    .device-stage {
+      height: clamp(380px, 53vw, 650px);
+      max-width: 1100px;
+      margin: 65px auto 0;
+      position: relative;
+      perspective: 1200px
+    }
+
+    .device {
+      position: absolute;
+      background: #fff;
+      border: 5px solid #b9b9bd;
+      border-radius: 32px;
+      box-shadow: 0 0 0 2px #e4e4e6, 0 25px 60px #20202a25;
+      overflow: hidden;
+      will-change: transform;
+      text-align: left
+    }
+
+    .device.main {
+      width: 68%;
+      left: 16%;
+      top: 8%;
+      height: 90%;
+      border-radius: 18px;
+      z-index: 2
+    }
+
+    .device.phone {
+      width: 23%;
+      height: 80%;
+      top: 20%;
+      z-index: 3
+    }
+
+    .device.left {
+      left: 0
+    }
+
+    .device.right {
+      right: 0
+    }
+
+    .device-top {
+      height: 38px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 5px;
+      font-size: 10px;
+      color: #555
+    }
+
+    .device-top i {
+      width: 6px;
+      height: 6px;
+      background: #ccc;
+      border-radius: 50%
+    }
+
+    .device-top b {
+      margin-left: auto
+    }
+
+    .device-content {
+      padding: 5%;
+      font-size: clamp(8px, 1.1vw, 14px)
+    }
+
+    .device-content h3 {
+      font-size: clamp(14px, 2vw, 26px);
+      margin: 12px 0
+    }
+
+    .device-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px
+    }
+
+    .device-kpis div,
+    .device-panel {
+      border: 1px solid #e8e8eb;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 8px 0
+    }
+
+    .device-kpis strong {
+      display: block;
+      font-size: clamp(16px, 2.5vw, 32px);
+      margin-top: 7px
+    }
+
+    .device-chart {
+      height: 100px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6%;
+      padding: 10px
+    }
+
+    .device-chart i {
+      flex: 1;
+      background: #b8a7e7;
+      border-radius: 5px 5px 0 0;
+      transform-origin: bottom;
+      transform: scaleY(var(--grow, 0));
+      transition: transform .9s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .device-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0
+    }
+
+    .device-row span {
+      color: #70618d
+    }
+
+    .notch {
+      width: 38%;
+      height: 13px;
+      background: #18181b;
+      border-radius: 12px;
+      margin: 10px auto
+    }
+
+    .device.phone .device-content {
+      padding: 10%
+    }
+
+    .device-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 22%;
+      background: linear-gradient(transparent, #f4f4f5);
+      z-index: 5;
+      pointer-events: none
+    }
+
+    .device-show .btn {
+      background: #19191d;
+      border-radius: 30px
+    }
+
+    .device-caption {
+      font-size: 12px;
+      color: #777;
+      padding: 0 0 35px
+    }
+
+    @media(max-width:760px) {
+      .device-show {
+        padding-top: 65px
+      }
+
+      .device-stage {
+        margin-top: 35px;
+        height: 350px
+      }
+
+      .device.main {
+        width: 82%;
+        left: 9%
+      }
+
+      .device.phone {
+        width: 28%;
+        height: 72%;
+        border-width: 3px;
+        border-radius: 19px
+      }
+
+      .device-kpis div,
+      .device-panel {
+        padding: 6px
+      }
+
+      .device-chart {
+        height: 65px
+      }
+
+      .device-top {
+        height: 25px
+      }
+
+      .device-row {
+        padding: 7px 0
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .device {
+        transform: none !important
+      }
+
+      .device-chart i {
+        transform: none !important
+      }
+    }
+  </style>
+  <style>
+    .device-show {
+      background: linear-gradient(180deg, #fff, #f5f5f7 65%, #f5f5f7);
+      padding-top: 100px
+    }
+
+    .device-stage {
+      height: clamp(330px, 48vw, 590px);
+      margin-top: 45px
+    }
+
+    .device.main {
+      width: 76%;
+      left: 12%;
+      top: 5%;
+      height: auto;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      overflow: visible
+    }
+
+    .laptop-screen {
+      position: relative;
+      border: 9px solid #22242a;
+      border-bottom-width: 15px;
+      border-radius: 19px 19px 7px 7px;
+      background: #fff;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      box-shadow: 0 0 0 2px #b9bbc0, 0 22px 45px #24263025
+    }
+
+    .laptop-screen:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 46%;
+      width: 8%;
+      height: 7px;
+      background: #22242a;
+      border-radius: 0 0 5px 5px;
+      z-index: 2
+    }
+
+    .laptop-base {
+      position: relative;
+      height: 17px;
+      width: 116%;
+      left: -8%;
+      background: linear-gradient(#e4e5e8, #a5a7ad 48%, #d8d9dc 55%, #777a82);
+      border-radius: 2px 2px 50% 50% / 2px 2px 70% 70%;
+      box-shadow: 0 15px 24px #26263230
+    }
+
+    .laptop-base i {
+      display: block;
+      margin: auto;
+      width: 16%;
+      height: 5px;
+      background: #9da0a7;
+      border-radius: 0 0 8px 8px
+    }
+
+    .device.phone {
+      width: 19%;
+      height: 72%;
+      top: 25%;
+      border: 5px solid #aeb0b5;
+      box-shadow: 0 0 0 2px #e5e5e8, 0 22px 40px #22222b25
+    }
+
+    .device.left {
+      left: 1%
+    }
+
+    .device.right {
+      right: 1%
+    }
+
+    .device-fade {
+      height: 12%;
+      background: linear-gradient(transparent, #f5f5f7)
+    }
+
+    .device-content {
+      padding: 3% 5%
+    }
+
+    .device-panel {
+      background: #fcfcfd
+    }
+
+    .device-caption {
+      padding-top: 10px
+    }
+
+    .lab {
+      max-width: 1320px;
+      padding-top: 100px;
+      padding-bottom: 100px
+    }
+
+    .lab>h2 {
+      max-width: 850px
+    }
+
+    .labframe {
+      margin-top: 35px;
+      border-radius: 20px;
+      box-shadow: 0 30px 85px #28233e13, 0 3px 12px #28233e08
+    }
+
+    .labbar {
+      height: 56px;
+      background: #fff;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px
+    }
+
+    .labbar strong {
+      font-size: 12px;
+      font-weight: 600;
+      color: #656273
+    }
+
+    .labbar .lab-live {
+      margin: 0;
+      color: #397a5a;
+      background: #edf8f1;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px
+    }
+
+    .lab-shell {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      min-height: 490px
+    }
+
+    .lab-side {
+      background: #f8f8fa;
+      border-right: 1px solid #eae9ef;
+      padding: 24px 15px;
+      display: flex;
+      flex-direction: column
+    }
+
+    .lab-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 650;
+      padding: 0 5px
+    }
+
+    .lab-brand b {
+      background: #252332;
+      color: #fff;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 20px
+    }
+
+    .lab-brand small,
+    .labtabs small {
+      display: block;
+      font-size: 10px;
+      color: #777485;
+      font-weight: 400;
+      margin-top: 4px
+    }
+
+    .lab-side-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: #858291;
+      margin: 32px 8px 8px
+    }
+
+    .labtabs {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0
+    }
+
+    .labtabs button {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 9px;
+      width: 100%;
+      padding: 11px 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .labtabs button.active {
+      background: white;
+      color: #6444b5;
+      border-color: #e5e0ef;
+      box-shadow: 0 3px 9px #33205c09
+    }
+
+    .tab-icon {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: #ede9f7;
+      color: #7041b8;
+      font-size: 17px;
+      flex-shrink: 0
+    }
+
+    .tab-arrow {
+      margin-left: auto;
+      color: #9b96a6
+    }
+
+    .lab-side-note {
+      margin-top: auto;
+      padding: 25px 8px 0;
+      font-size: 11px;
+      color: #666
+    }
+
+    .lab-side-note span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #55a47b
+    }
+
+    .lab-side-note small {
+      color: #999
+    }
+
+    .lab-main {
+      min-width: 0;
+      background: #fff
+    }
+
+    .labbody {
+      padding: 32px;
+      min-height: 490px
+    }
+
+    .labbody h3 {
+      font-size: 27px;
+      letter-spacing: -.045em;
+      margin: 0 0 6px
+    }
+
+    .labbody>p {
+      font-size: 13px;
+      margin: 0 0 24px
+    }
+
+    .labtile {
+      background: white;
+      border-color: #e9e7ee;
+      box-shadow: 0 4px 12px #27213a05;
+      font-size: 12px;
+      color: #777
+    }
+
+    .labtile strong {
+      font-size: 34px;
+      color: #252332
+    }
+
+    .labchart {
+      height: 155px;
+      padding: 15px 18px 0;
+      border: 1px solid #e9e7ee;
+      border-radius: 12px;
+      background: repeating-linear-gradient(to top, transparent 0, transparent 30px, #f0eef4 31px, #f0eef4 32px);
+      gap: 7%
+    }
+
+    .labchart i {
+      background: linear-gradient(#9275d7, #e5ddf8);
+      max-width: 65px
+    }
+
+    .labrow {
+      padding: 14px 10px;
+      font-size: 13px
+    }
+
+    .labrow:hover {
+      background: #faf9fc
+    }
+
+    .lab button:focus-visible,
+    .lab input:focus-visible {
+      outline: 2px solid #7954cf;
+      outline-offset: 3px
+    }
+
+    .lab button.primary {
+      background: #272332;
+      border-color: #272332
+    }
+
+    .labchat {
+      min-height: 170px
+    }
+
+    .labnode {
+      background: #faf9fc
+    }
+
+    .labnode.lit {
+      background: #7041d8
+    }
+
+    .labstatus {
+      margin-top: 15px !important
+    }
+
+    .labframe+p {
+      margin-top: 16px
+    }
+
+    @media(max-width:760px) {
+      .device-stage {
+        height: 330px
+      }
+
+      .device.main {
+        width: 78%;
+        left: 11%;
+        top: 10%
+      }
+
+      .laptop-screen {
+        border-width: 5px;
+        border-bottom-width: 9px;
+        border-radius: 10px 10px 4px 4px
+      }
+
+      .laptop-base {
+        height: 9px
+      }
+
+      .device.phone {
+        width: 23%;
+        height: 62%;
+        top: 29%;
+        border-width: 3px;
+        border-radius: 17px
+      }
+
+      .device-content h3 {
+        font-size: 12px
+      }
+
+      .device-chart {
+        height: 45px
+      }
+
+      .device-content .device-row {
+        padding: 4px 0
+      }
+
+      .device-content .device-panel {
+        margin: 4px 0
+      }
+
+      .lab-shell {
+        grid-template-columns: 1fr
+      }
+
+      .lab-side {
+        padding: 12px;
+        border-right: 0;
+        border-bottom: 1px solid #eee
+      }
+
+      .lab-brand,
+      .lab-side-label,
+      .lab-side-note {
+        display: none
+      }
+
+      .labtabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr
+      }
+
+      .labtabs button {
+        font-size: 11px;
+        padding: 7px 5px
+      }
+
+      .labtabs small,
+      .tab-arrow {
+        display: none
+      }
+
+      .labbody {
+        padding: 18px;
+        min-height: 380px
+      }
+
+      .labbar strong {
+        font-size: 10px
+      }
+
+      .labbar .lab-live {
+        font-size: 9px
+      }
+
+      .labgrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .labtile {
+        padding: 9px;
+        font-size: 10px
+      }
+
+      .labtile strong {
+        font-size: 22px
+      }
+
+      .labchart {
+        height: 110px
+      }
+
+      .lab {
+        padding-top: 65px;
+        padding-bottom: 65px
+      }
+    }
+
+    @media(max-width:420px) {
+      .device-stage {
+        height: 260px
+      }
+
+      .device.phone {
+        height: 66%
+      }
+
+      .device-content .device-panel {
+        padding: 4px
+      }
+
+      .device-top {
+        height: 20px
+      }
+
+      .device-kpis strong {
+        font-size: 13px
+      }
+
+      .device-kpis div {
+        padding: 3px
+      }
+
+      .device-content {
+        font-size: 8px
+      }
+
+      .labbar {
+        padding: 10px
+      }
+
+      .labflow {
+        flex-direction: column;
+        align-items: stretch
+      }
+
+      .labflow>span {
+        text-align: center;
+        transform: rotate(90deg)
+      }
+    }
+  </style>
+  <style>
+    .device-stage {
+      height: clamp(350px, 54vw, 650px);
+      max-width: 1160px
+    }
+
+    .device.main {
+      width: 72%;
+      left: 14%;
+      top: 3%;
+      z-index: 2
+    }
+
+    .laptop-screen {
+      aspect-ratio: 16/10;
+      border-bottom-width: 19px
+    }
+
+    .laptop-base {
+      height: clamp(45px, 8vw, 94px);
+      width: 122%;
+      left: -11%;
+      background: linear-gradient(180deg, #d4d6da 0%, #f0f1f3 75%, #a0a3a9 76%, #d5d7db 87%, #777b83 100%);
+      clip-path: polygon(9% 0, 91% 0, 100% 82%, 99% 94%, 96% 100%, 4% 100%, 1% 94%, 0 82%);
+      border-radius: 0;
+      box-shadow: none
+    }
+
+    .laptop-base i {
+      position: absolute;
+      left: 38%;
+      top: 54%;
+      width: 24%;
+      height: 22%;
+      background: #d5d7dc;
+      border: 1px solid #aeb1b8;
+      border-radius: 4px
+    }
+
+    .laptop-base:before {
+      content: '';
+      position: absolute;
+      left: 15%;
+      top: 8%;
+      width: 70%;
+      height: 42%;
+      background: repeating-linear-gradient(90deg, transparent 0 6%, #d6d8dc 6% 7%), repeating-linear-gradient(0deg, #33363d 0 20%, #c4c7cc 20% 25%);
+      transform: perspective(180px) rotateX(25deg);
+      border-radius: 3px
+    }
+
+    .device.phone {
+      width: 17%;
+      height: 65%;
+      top: 24%
+    }
+
+    .device.left {
+      left: 0
+    }
+
+    .device.right {
+      right: 0
+    }
+
+    .device-fade {
+      height: 6%
+    }
+
+    .device.main:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: -7%;
+      width: 114%;
+      height: 18px;
+      background: #20232b30;
+      filter: blur(12px);
+      z-index: -1
+    }
+
+    @media(max-width:760px) {
+      .device-stage {
+        height: clamp(230px, 65vw, 420px)
+      }
+
+      .device.main {
+        width: 76%;
+        left: 12%;
+        top: 5%
+      }
+
+      .laptop-screen {
+        border-bottom-width: 9px
+      }
+
+      .laptop-base {
+        height: clamp(25px, 8vw, 55px)
+      }
+
+      .device.phone {
+        width: 21%;
+        height: 63%;
+        top: 26%
+      }
+
+      .device-fade {
+        height: 4%
+      }
+    }
+  </style>
+  <style>
+    .device-stage {
+      height: clamp(350px, 52vw, 650px);
+      max-width: 1200px
+    }
+
+    .device.main {
+      width: 65%;
+      left: 19%;
+      top: 3%
+    }
+
+    .device.tablet {
+      width: 29%;
+      aspect-ratio: 3/4;
+      height: auto;
+      left: 0;
+      top: 23%;
+      z-index: 3;
+      border: 7px solid #303239;
+      border-radius: 23px;
+      box-shadow: 0 0 0 2px #bfc1c7, 0 22px 45px #20202a26;
+      background: #fff
+    }
+
+    .tablet-camera {
+      position: absolute;
+      top: 4px;
+      left: calc(50% - 2px);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #777
+    }
+
+    .device.tablet .device-content {
+      padding: 10% 8% 7%;
+      font-size: clamp(9px, 1vw, 13px)
+    }
+
+    .device.tablet .device-content h3 {
+      font-size: clamp(15px, 2vw, 25px)
+    }
+
+    .tablet-summary {
+      padding: 12px 0;
+      color: #65578a
+    }
+
+    .tablet-progress {
+      height: 7px;
+      background: #eeeaf5;
+      border-radius: 8px;
+      margin: 10px 0
+    }
+
+    .tablet-progress i {
+      display: block;
+      width: 66.66%;
+      height: 100%;
+      background: #a38bdf;
+      border-radius: 8px;
+      transform-origin: left;
+      transform: scaleX(var(--grow, 0));
+      transition: transform .9s ease
+    }
+
+    .device.phone.right {
+      width: 17%;
+      height: auto;
+      aspect-ratio: 9/19;
+      top: 30%;
+      right: 0;
+      z-index: 4
+    }
+
+    .device-fade {
+      height: 3%
+    }
+
+    @media(max-width:760px) {
+      .device-stage {
+        height: clamp(235px, 69vw, 470px)
+      }
+
+      .device.main {
+        width: 69%;
+        left: 17%;
+        top: 4%
+      }
+
+      .device.tablet {
+        width: 31%;
+        top: 27%;
+        border-width: 4px;
+        border-radius: 12px
+      }
+
+      .device.tablet .device-content {
+        padding: 8% 7%;
+        font-size: clamp(6px, 1.5vw, 10px)
+      }
+
+      .device.tablet .device-content h3 {
+        font-size: clamp(10px, 2.5vw, 17px);
+        margin: 5px 0
+      }
+
+      .device.tablet .device-row {
+        padding: 4px 0
+      }
+
+      .tablet-summary {
+        padding: 5px 0
+      }
+
+      .tablet-progress {
+        margin: 4px 0;
+        height: 4px
+      }
+
+      .device.phone.right {
+        width: 21%;
+        top: 31%;
+        border-radius: 15px
+      }
+
+      .device.phone .device-content {
+        font-size: clamp(6px, 1.5vw, 10px)
+      }
+
+      .device.phone .device-content h3 {
+        font-size: clamp(10px, 2.5vw, 17px);
+        margin: 5px 0
+      }
+
+      .device.phone .device-panel {
+        margin: 4px 0;
+        padding: 4px
+      }
+
+      .device.phone .notch {
+        height: 6px;
+        margin: 5px auto
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .tablet-progress i {
+        transform: none !important
+      }
+    }
+  </style>
+  <style>
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip
+    }
+
+    header {
+      gap: 14px;
+      min-height: 75px
+    }
+
+    nav {
+      gap: clamp(10px, 2vw, 25px)
+    }
+
+    .intro {
+      top: clamp(45px, 12vh, 125px)
+    }
+
+    .hand {
+      width: 51%;
+      right: 0;
+      top: 0
+    }
+
+    .fall {
+      left: 0;
+      top: 0;
+      width: clamp(170px, 26vw, 330px);
+      height: clamp(52px, 5vw, 72px);
+      transform-origin: 50% 0;
+      gap: 10px
+    }
+
+    .fall i {
+      flex-shrink: 0
+    }
+
+    .fall b {
+      font-size: clamp(11px, 1.15vw, 15px)
+    }
+
+    .fall div {
+      min-width: 0
+    }
+
+    .hero {
+      min-height: 650px
+    }
+
+    .story {
+      height: calc(max(650px, 100svh - 75px) + 65vh)
+    }
+
+    .menu {
+      border: 1px solid #dedbe7;
+      background: white;
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: #24212e
+    }
+
+    .labbody,
+    .labframe,
+    .labgrid,
+    .labtile {
+      min-width: 0
+    }
+
+    .labrow {
+      overflow-wrap: anywhere
+    }
+
+    .labinput button {
+      flex-shrink: 0
+    }
+
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+
+    .tile {
+      min-width: 0;
+      overflow-wrap: anywhere
+    }
+
+    @media(max-width:1000px) {
+      header {
+        padding: 14px 5%;
+        min-height: 64px;
+        flex-wrap: wrap
+      }
+
+      .menu {
+        display: block;
+        margin-left: auto
+      }
+
+      header .status {
+        display: none
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-wrap: wrap;
+        padding: 8px 0
+      }
+
+      nav.open {
+        display: flex
+      }
+
+      .hero {
+        top: 64px
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:760px) {
+      .story {
+        height: auto
+      }
+
+      .hero {
+        position: relative;
+        top: 0;
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 35px 5% 0;
+        overflow: hidden
+      }
+
+      .intro {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%
+      }
+
+      h1 {
+        font-size: clamp(34px, 9vw, 55px)
+      }
+
+      .hand {
+        top: 0;
+        right: 0;
+        width: 86%
+      }
+
+      .hand-scene {
+        position: relative;
+        height: clamp(360px, 105vw, 540px);
+        margin: 18px -5.55% 0;
+        overflow: hidden
+      }
+
+      .fall {
+        width: clamp(145px, 55vw, 290px);
+        height: 54px
+      }
+
+      .fall b {
+        font-size: 12px
+      }
+
+      .hint {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        padding: 12px 0 20px
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .labframe {
+        max-width: 100%
+      }
+
+      .labbody {
+        padding: 12px
+      }
+
+      .labtabs button {
+        font-size: 12px
+      }
+
+      .labgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .device-stage {
+        margin-top: 20px
+      }
+
+      .section,
+      .lab {
+        padding-top: 55px;
+        padding-bottom: 55px
+      }
+    }
+
+    @media(max-width:380px) {
+      .labgrid {
+        grid-template-columns: 1fr
+      }
+
+      .brand {
+        font-size: 18px
+      }
+
+      .fall b {
+        font-size: 11px
+      }
+
+      .stack {
+        gap: 8px
+      }
+
+      .btn {
+        font-size: 12px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .story {
+        height: auto
+      }
+
+      .hero {
+        position: relative;
+        top: 0
+      }
+    }
+  </style>
+  <style>
+    @media(min-width:761px) {
+      .hand-scene {
+        position: absolute;
+        inset: 0;
+        pointer-events: none
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Muhammad Naseer home"><span class="brand-mark">N</span><span>naseer<span class="brand-dot">.</span></span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact" class="nav-contact">Let's talk <span>↗</span></a>
-      </div>
-    </nav>
+  <header><a class="brand" href="#home">/ NASEER<span>.DEV</span></a><button class="menu" aria-expanded="false"
+      aria-label="Toggle navigation">Menu</button>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#skills">Skills</a><a
+        href="#work">Projects</a><a href="#experience">Live Demos</a><a href="#contact">Contact</a></nav><span
+      class="status">Open to opportunities</span>
   </header>
-
   <main>
-    <section class="hero container">
-      <div class="hero-copy reveal">
-        <div class="availability"><span class="pulse"></span> OPEN TO MEANINGFUL OPPORTUNITIES</div>
-        <p class="eyebrow">HELLO, WORLD. I'M</p>
-        <h1>Muhammad<br><span class="gradient-text">Naseer</span><span class="cursor">_</span></h1>
-        <div class="role-line"><span class="role-prefix">I build</span> <span id="typedRole">reliable web applications.</span></div>
-        <p class="hero-description">Software developer focused on building practical, maintainable web applications with <strong>ASP.NET Core</strong>, <strong>Angular</strong>, and <strong>SQL Server</strong>.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore my work <span>↘</span></a>
-          <a class="button button-ghost" href="#contact">Get in touch <span>↗</span></a>
-        </div>
-        <div class="hero-meta"><span><i class="meta-line"></i> Based in Pakistan</span><span class="mono">FULL-STACK DEVELOPMENT</span></div>
-      </div>
-      <div class="hero-art reveal" aria-label="Decorative code illustration">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div>
-        <div class="code-window">
-          <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>developer.ts</span><span class="window-lock">⌘</span></div>
-          <div class="code-content">
-            <div><span class="ln">01</span><span class="code-purple">const</span> developer = {</div>
-            <div><span class="ln">02</span>&nbsp;&nbsp;name: <span class="code-green">'Naseer'</span>,</div>
-            <div><span class="ln">03</span>&nbsp;&nbsp;stack: [</div>
-            <div><span class="ln">04</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-green">'ASP.NET Core'</span>,</div>
-            <div><span class="ln">05</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-green">'Angular'</span>,</div>
-            <div><span class="ln">06</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-green">'SQL Server'</span></div>
-            <div><span class="ln">07</span>&nbsp;&nbsp;],</div>
-            <div><span class="ln">08</span>&nbsp;&nbsp;mindset: <span class="code-orange">'Keep learning'</span></div>
-            <div><span class="ln">09</span>};</div>
-            <div class="code-last"><span class="ln">10</span><span class="code-purple">console</span>.log(developer);<span class="blink">|</span></div>
+    <div class="story" id="home">
+      <section class="hero">
+        <div class="intro">
+          <div class="eyebrow">Muhammad Naseer · Full-stack developer</div>
+          <h1>Your ideas.<br />My code.<br /><span class="accent">Real impact.</span></h1>
+          <p>I build dependable web applications with ASP.NET Core, Angular and SQL Server, turning practical business
+            needs into maintainable software.</p>
+          <div class="buttons"><a class="btn" href="#work">Explore my work ↗</a><a class="btn secondary"
+              href="https://wa.me/923425464039?text=Hi%20Naseer%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              target="_blank" rel="noopener noreferrer">Let's talk ↗</a></div>
+          <div class="stack"><span>ASP.NET Core</span><span>Angular</span><span>SQL Server</span><span>TypeScript</span>
           </div>
-          <div class="window-footer"><span><b class="footer-green"></b> Ready to build</span><span>UTF-8&nbsp;&nbsp; TypeScript</span></div>
         </div>
-        <div class="floating-chip chip-top"><span class="chip-icon">⌁</span> Clean code</div>
-        <div class="floating-chip chip-bottom"><span class="chip-icon">✳</span> Always learning</div>
+        <div class="hand-scene"><img alt="White porcelain sculpture hand" class="hand"
+            src="data:image/webp;base64,UklGRjZHAABXRUJQVlA4WAoAAAAQAAAASQMAvAEAQUxQSJ8ZAAABGQaJJDlimP0w0OdfcD4HEf2fAB2FJNFB+i2W19hdMPsznwUkn2Qon4TWxXYC6BUDzNSG/PxSbBvwtGGcqo4DRaqQ6JYbHl8q2DBhdf9PkiVXd9/3fd/3fV8ffN/ovu/7vu/7fqVTmVlVGZlxsjKu5/xfIDSslY9gVkpmeC8qHWZqlmpm/ZlRaNhRQEOzUrF5hDpw3iDUrBXIl/11WStZw8tKxfwIqcOaGqUMOx7BrJVsoGGp2ECzVDPTYalhVqJLh7WKDTUrHWZoo1TDUcQEwIJtpW5FmmDxgPcRGwU16e/7hHR2e1/v5wN9mI/3Wb7U1/lan+MjvT8QO5t1H+xDfYRD9q/+zl9aC54U2g9w+Cgfa/tB/t3fW/6NTvCkXJlff7Tc/Yu/dfwn/+Y/oOBJbfe5k9UoBcIntc1k9Vf+gRBKaSgWm3+mBI+jMN+PUsZTiPhxFJa+lDhyFIJQdRSe+e8orE+R1Jn/jsKzYhyFQihlPIWc+e9wF6MO9/7M/xGyInaE7BlLjkKBI0Hn9EEEOQrROv0hTqQfzucoFDz4fZ7r3ufgED74xsl/5EkJIHxnqqqQJG4kWenHrxdtrUjotCbzgwjC68M+z8tMBOF9rcm6EEF4T2uyrUZ4IercOPPfuREX58aZ/86NuDg3zvx3bnDduXHmv3PjzH/nBqJF9P4A450bAqbe6sx6qNfBzg0hUm0nqbel8/w0tu8D8ILksjdBvc2cHREpaQoPXpA0G0uHML7e1p2CEcmiGuHFR70NrLYT1FvTeaqt6hQJkXobVG0nqrfCw22ROYsTXvb89VaIuC1ETbMxrHorANqLAMDWbSEK6qufWLgt0vXqGlZ99W2huS3S+stcOPXVT1M2G0VA8zCc+uqjKeptmp1nbZjNw5Dqq28bV29T8jxdhtc8ZFtf0+2GpC+vycJsHoZaX1P1S6DrtSfPgope8zB1b0j21pdXD2HUV3GR12R95pCkJ68wTOtrqt8dC2xIdkX4eUKiO1YPlenktHlipDs22SXwbJ3uGCA6N3l3TMjctmii7piwuW2RHtcdEzq3LeqCumPC57ZFQZdAgYMPuE+EQPqORmf+4wUr/sz/52qKy3M1vcJR6PfMJLxwWbW1HIcXM1j/qq2HILzIwZZ98ENwCh1s5pCkKTx40YP1rto6wosfrG/V1idYwwIAWqfLKbECJVXm+7yZAitOyJPab5t+UqxQkfaH66ttCVJOhhUtWtfnuavX68KPFTep7T53sjoWcoQVPKltJqtNK4RSGorFxigI3sSMo1CDWYzREjeOwjEpweMo9KeeOM5R2IsiRyG6Zi+IHIXoyo/xqcSQo7Av8+tP9Blc7UmJHq3Htz7BzVuV6EkBYHb+Kd7w4q3rvBU9KQDbPP50b3jqsnQKhM+G+vzm433jEAQQWX0oexvCLk6W/4InpttesahThk432qIYomx/da3FENnm6tZVY8XQQV9f7TMUQ2R1ox2KJDWBtJ35T08cSWf+z3B/hZ0Z7kSKiAMz3FNhXaLa1IoDM9xTYV3qTFVIEjAz3IkUEYzRVV0tFcVeLb1tQgbrgnVZH7vuUarchAzURVfmukcxojtRExKDdW1vUZToTtSEHKcrOCRSBupO1IQM0BUddpWqi6KaVDfIniCxa4qqLcwUuiLF7lB3nXT9JLoCxq4Cq8tDoK5gkYyxmzX5IQvSFS5tyUC7pe59EkHTlqxFj93AtmQmfOwGtSX9ds/8cWwAkZSTODaEUFvSa/csoGAVkJJmOD2CVUSKKMXDm/ZYVadFsIpkPRhFKR5+sR5ODccGFce/cDSUyqWK6gRvOuj1aeHYoGH+R+YDpXKpxXExSNestqeGY4PMyaGgFK5bdpIy0Os8Lx2eHh9LZqglpXHdMgN6CjzX1VK5bpne7k8RPACked2y0yeV5nXLTp+UGOqWAQBAOtctE0C2A7plIsi2v1smgGwLoW7ZyPYf+FPLda0ARJC3fdkaQkHkbZcShZG3Hc48Goz0nyG6ZUSKKOVKhd4t4/46YClXKsxu2amwDli6lQqvW3ZarAMmglIkR4eChE8KSNZt27a1JNGTAiCPVBKlYKnTEpQCpgTFYslKFtXx9E0RKSXNkC6BSHXtX5svilMXIevBSKWIUiat3aaS2QTD+hJVKJhIEaUDhVTS5UHDY5OYBZJmMJLSAAdH7fLzw5hU4goFq2Lz53ZGpQGOwnJ7rm3gnzx5hYKp3t3+PX9mUOmDwz2JhYJV+yd+0295UKj0IJXUQESK6uXv+DW/a9dRupBKYKFgkmYYjr/vl/yyP9SqVCGVyELBVB/nyz/2q37G3Ts1pQiIhBYKVsP8xo13/ILXPb2Us/c++YCk5BYKNrsHN37b3Wdvr9WsnSI53YCkRDbwnFSxuPPuV93b1DRrS027mXZAUgKbnUuyuvgNz120ataWFrtH687l41LJLRSsis39195ftkWtbM/2HxnJMYeIFjHZSnd33gnjByQluFCwZ98MRdtKdIiceKY/5SOb6cxiQF1OotIHDx6t/AOSEh6ISNFytBedWS8KssiJZ/orJHm5K3Ot7YicbnRgXU6O0ju7dow0uYWCSZrB3H75ZFfKVGujEDnxTH9S+ci6rG9GhHr/cbZBdbl3yU9A9XEk3RUyUJrkQsFUH+e7d492UrXpFMX+GbYDnunPf1aprpYaAcA2l5/sMqAuX67yhCcgUnKY3ziRBs/dSXahYDXML+b35qNd1hKsjbukan3P9Kd79P5AnakKByPS24d7f11+8oWbN5OdgKQZhnY33wX38JNcKJhIkTK7+XG0Uzd40bHulLVFPf6Z/ohqU3s7ZVY32l+Xb9584SmfwFkLmMhKm+/awTeZNPlZIGkGI0e4QhKQDx3rTlktXVaOvwEDkSKAMf4NtDpfXfoE+0PZACBg8irtxnyQKkB62oeCo2HDqBEcAMiHjnWnLAvvGbYRXe8TPHl1ff5QKfAIkpbP/VgHIE7/UHA0bARMy40pmpRpW3+nLPhR0EMUPDy/vnpyGKRfkJx87sGlJYBQcERs1BTQRSKMIZrMbr5pzdgHng1X0JSH/c3dog0UJCef+wiWDECRsSF9pKQEF0O0GpYXm7oP7pSFLrDW6XyxWI8TJCqfexIIBUfGRsAe06F+ZHbLCg+M706H6EwxjBEQAWBC8rkng1BwpGwAxNiyrIsOLUbgzJTBgtrUnhcmIJ97MggFR8oGQJwtW0dKRsP3GCioNstF7W9fJhyfexIIBUfNRowtA2BWZnVRE0RLcHxw8agK7KwlFZ97UrAQJRvjLMeR6yarB6MAIEqCavlovgjqrCklfaPWk4bPPSGEgqNlAwAowHJ8DxH733RF2wZ11ky7PgbMBPFV5STgc08OoeBo2QAA5bccR8IMoI7cSUVKBXbWljdevuefCTLJ5KrT2+eeGELBEbMBQLXfciwZIMHYsypqnbWLZ171K/wzQQInV4VweaSgdjd2irhOaozPPVGAImcDQK0HHsx2j66gmt9/xz3/TJDAyVVjLo86Q29VBiAKHPuuvLubtx3x/a6AwT73RAGKmA0AALn0Wj6l/lfdsD4efTNBgidXjbk85rr3kLNK+qkzvpn36A537xSK49Ki2gT63JMFKGI2AIDqO9XaqFOrr0JKSb9a8OSqMZfHrLeen6m3qlMUNEdYnRBic/5D7rWK59LlOsDnnjBAEbAxnlR7PwqWCQgBWWbEZQvsjI25PPrqqkUkCl63wsIJ9aurH/PyoDgu3VTgKS057Kp6NAJFzgYAUL15RgJzy0S1wt7aKCjGsS6j1b72o1JBMQh0paetiW51vfp1jzriuLTrV4WkBLFLs3twZ1dQVGyMQ9++GwG0MpWxeeMwAoGsmFZlr0+DpJTO+f92trc40svPt3bZKo7fNx3y84MkSBKy3Z0HOyMpCjYmQb/pp7BHK7nYVNnltcY4D65g/HcjGhF0AOP+ctbll5dZVUvis9bxWMl+da4tASQL2aNKUeRsAACZi1/0kwrWaJLVZmcOV+elZXfgxb8Xxv7+6A5XV9rMiXj9QBzGf9/0BEF+GXsbE75/x8/6H+a9D2rnO5Nt91ttGYo5tdny/GFeLwt+PxCH3p5rC8liGzYXHhl7GxO+f/rNr1fIlBDVZt7qVV6W2iIjNX7tbnW1VYtC8f+BOJLE+93texdrRdGwMUkQ69nn38T6PdJ8YVcrC1mTnS4njHX5dQ7VoLhcyKJOIFoAgPTgmWceDBQRG5MEsV66e5tYf/SaCvKVq2XWaHvK7Jdbu9hITj8xVJlAtADQHS7u3d51xNLGNB4ILFcrWBfElOr15jv8oLvzLtvfvGxY0VHy7cHIEtkTQ3Gsu/3gYjMopjbsVL/U9lCvJVtQsbzz3X7COwfQly88PFhgk7GQXFtfIJEVwrHu9iU7HfLamO462+TWDMS2yTssH/33vbXEbPvw8uCQjeJa8etZtfleSBKRna8YhrDUyMZ0pA+lajvGoGFdPXfsCGx5fbnKkE0gq5X8egxTrheSSGTXPcPhSUTTNotsmWtTKcagXdUtawJAff1Jrg6WzeCKdUfcusEcxwtJKLK8M5KY1twp3x9sMRBj0LKVnp8cD7c+0wsrx+YwHxS3LHC7kMQig7UiJl73UH5Yq3Otqo416GhIen6J/NYr37Ky4ZPtLd1YK15Z4PUjFSYYWbUhRl73EAhdvsrahWINKnxnutXXj69yFkDX40WluGSBsw4OE1RIkpHtDLEemDR9EIs1yH/NZQnUm0FxyQKvn9042cgGxdrrPn0QizkoqC4yiglbvW2MJOSRBT47OJKOTDL2uocRxGIOCiJGMWEsV9fOIWdIeSzw2MGRkGQM1UIIYjEHBRGrmDC61eUqzyw/qgUpIo/LlccR4MQjY951CSOIFQkQ4wxbnm+3Ggk5Yl0RnyPAiVQGAABhBrEiAGKege5wWDWZRa5Yn3kKYdLaGsmYtSXDC2JFAcQ8A6zLDiMRV6xzt5Dkw7d72w6KXRw4vCAWY9A4YjZ4Fqw7bLcZKJ48qh+HC0k6OnttjpJhHDi8IFYEQBHIALS6aZxSxJGnp+dsIclHdrg+qGNBLOLAocaP5FqyB02YweLVZw6IkBuP6sfbQhKRznojmcSBw6OsyeqB2IOikQGArs96h8iJ9XV5XEgyCmExiQOH2JLLoDaMziOqg0DjM67OG4tMLq99M1LhxPq6/C0kQYWwoqqGJ7wbOjYyqtt1O+m9AKzTZeaQ0V/aG8ziwvq6vC0kgYawWC1frJiQhXq9aOXEZxnZ3iETZrU3mMWD9XV5W0gCDWEBq+WLiQl3VhVDTZOfZ+B6Rsx6g1mJRaZkUR0DC0lOpFf7fmhVuG1JVssXM/JJOKqnuM+T757TPBYp//q6s9Ly4mH2nUoqupDjwCwIgRhxB1IqAJiWcVdEnW99XR4uL560NhZxYFYr6jPiID0n+pSMvyIavOvrclAreVXKwWB5sBhqHJhRTseSh8A4KyK19q6vOytqjXkOKFqtShtqHDg2mtYiefj0jK0orjoXm0Hx6g61SU6LZHU0ep87DMW+Lw4cF00iKbsRD4WxFMU5hMWtO9T6tBLZporFArbb0oZj36MWE01EqttqkAQQUQYY28Ho/hAWz+5Q600lVUYki12AfVaaDIPBoTF+Dkb3hbD4dYdav1ZCZaS6ovI8b5/y7Kw0mQWDQzj1lM16iwC8HIyO5JNxz8OR2JJdl12fn7CpxiIHf06y0mQVDJ6e7OHJL/TFnlpZAF4ORkfrXadjZg1dyZoOV/vShjYWmZUmoyJC+Xi4+UW+2ue5dADAycHoNvMMruRc6CoZsrDGIrPSZBUMDmFzl//1/++5mSHwMZiFhDrvdoa4ppUE2fmqRwQMYywyK82ocgC7euo1b3/yYAG4GMxCmzUjGde0EiCrQWsL1iJYxCkma8ZI01qkkDhgdv7Kz/fidY/AxWCWzfLViYxnWomQmaIohg4BSGfOIU46WZOpJstgcAjgW5/rXbdGjGkwK0ay7fZExi+thMjMYv5osy6GosvzssysJTXZZE2WmmyCwWH9lP31W9/11hFjG8yKj2x1GBSftJLkVq938/lms9ktdHnIy8xhvZ5ksiZTTUbB4Fgw22dWSRUf2SGT3NJKkKwu2na9W252nXR932e2M2rsv5exJqNgMCvGxDsZD6Yg224PjhKtFj9aGcoUQ7uu2sIoQnT9aty/l7Emo2BwTBg6BzIWjJRyTaMtrwabJ9SsoqqGTkI/7t/LXJNRlYoPs6qOwQuJwGW9RT4NNk+qWVLWpq471WuHAJHhxKiZFx+Gsh06ijz5xkTxaLB5ok2QUtQBBv17I6HJpJUXI2apWKwNxUGn6TH+RJMMNk+8WRB4QsdMEwOCwXFiyqwrQ3EIYXHg4kMki0APR+Le4qaJ1h8MjhMDUp2pVRxCWDr2+SRNGxi6StoUO0102h8MDp+97bM9bpiRtSBrqWIQwrLIhS//EuDhmMVegGHWR9uc+4LBDNhTL948ILfACjKPjA9f/iWqWom5q4eAYVbEMcHgUKv+9cNrjcAYHP0QVryJ/F/+ZaQ1q+1UA2SIITYOqe4UC0KXeapIXMGhTc3nwGKj7TAYhzCzUV3UWZlhiA4LZuMcEL3TUGIKDm25mOhSmIuNSkUwu23KDHXWaBuiEz2mJ5nP5R9dLsE5jDKFvtjozHcI0YfOfDw440F/pxmH4MVGZ2AxNo//72232Ld7GA/6O504kSLyWgrYZ141PNx88alr9py1Yb7ysO8QNFtvqK8fXjfszzXWhqPMeXGHoJmYIVrrdJM5YE6sDfM2n8kdgmbgDHRZo521iFH5XRURI8MRtsKPImdgRSz3V3uNEfOPMRr0x1vO5g5BM28gC5urF64ajNjHPwNwXbUdcZaHeYegWfqgTw4lxrpLgmA2Nx4NKqI8rbDPot+jsHfTkx1ZwHifut3mmVe9dq0imh9z+7PkS3bSOWdDGa8X79ANtS//tDe/eqGittfK9g5jbn+WpP7q7V/j7Zd2ij6CktVyXmdXpY1aF59RP9ICE5r++wmlI/ZDGw/7aR46M/m5RLKdz81o50M/EllQGN9PKO72Z0nCvmywWk7evlHF5lGVXcZ/B5Id2T5qn10616rqYm9/tnwhFMvJ+9xKrucLuy0tLxwyUeP5KmsXapa1z5fPZiWrXQV5Y3kRJOgjl7+iRUEzrf2Y9xdwTG9ctbuF2p47bgSubdT4XptjLNGQoO3H3IflrB9bm1p2w1quHmoEXhwwanwL8eM+50bCth/Xts7ONBZ8WFMVnVL9KvrWSUmpKKQBvjHm0YzgzbKkhvnFo3VulfJiu1qSLa8fRn+X7W7T1oqmJgKMJudAkTOr+eWyh056sOiy3vb5XkfeAhUPXv3c7WVlOkXTzzmJYj4PipxZzVeP6k75sGWue9fb6Guo9v7rX3f33v0HyxF8Ws0och4UObOa7zaVxPHYGByee/alp1969mkP3CFOeO+IQeqDjaCVOBc5Ayu0AzgXgI0JdcPmwf17d59/3gNvtLM4ViLropAub5D7PLDIWVjYKcAYXiA6Uy1vP+2F5/uDdkFwUtIMRVUpfX7eRzGGlWptcf2kJlW3Sy+8WW3z0gP34k17rKqi689vriL1vlxtcV0QpGNbfOEd9Dr3wJFkXRTVYj1Ipw/nqz6U9yy+VE36JYgz3FNhT+CHzMm6rVrTQa8P+SGz0bKalbqOE0e0iCkcvD1Wlemgz7RVxtS+2mwxclUqA6iZ7SxvtZO2CaQZvC3JkdhlZZ5H8h6ViAgUJ17ur/Y6daMg70ZrlNVNQGsykjxSFOrSaqmb6RHcSKfDu3kzq28LECUKc2m1VA6uOoAQT3pW3xYgShTe0mppnQC8rb4oHwjippYabtHUFEMbAhI8cd2GgASxe5tqI1N1irytLl2nqAeEBdJBJIljMJhCDAWE0WWNtun2K24TodJtit1EqPQ8IByHiVDpeUA4DhOh0vOAcAzUnrAuIJyafzbMKt2yWe8h50XQkAqqizorMxRBQyqUGeqs0TayQypS9sNQ901mIwhyo0OZrpMyNWTaYvRAh5Mtc+k6UNVDlzUZRhFUupRdDZRpTXYobWRB6bop0xb20DiMIih9Jzm0qjxoFD0gAABVtLU+aBtdUBpvNLqgVN5oZEGpvNHogtL4gUpRBKX3GdEDpfoZkQOl+hlRBaXzA5WiCUrtBypFEpTaD1SKJCi1H6gkekAAAFg++ZW+yWuuetYfA3I9X9h9aSHd37Jbb/x2b7yVhbhP+bVRUn7qr17zjb7CC2wzSLbzo9qeO0j7ya7+90u85y0NU1LFZj40VxrT/3Vas/O3vvJxQ0RRAKX/rLm+WmFhJKMXqa7dVegFpf/MZSWs58eaCZGSRbUbwAMSAi+EYsnoK7+MUsdji9cPU01QLL+GkiJFFL7WfGHc/mFpQRiQNIORHhyFrbWppN6fa3GwAxApUmY3MhFqanGspMv3pUMQDJsa5iMToRayqF1+fghOiQUTFGYhBZTbcVpiwYQiGpkPqZBsO1ZLMJggUh7zoRciKKBe84wKERPmO1lj0N3TwypEUJhv1/P7XrKZznwvRFJmikJEhfmhuvHse7211pW57n3ksFsvJi5EWJiX7cvP/wDykHVZb7277W1XBBciRgTFxUvv9aqorpaKvISIzleIQKGunb/T9xOYqpC+yqyg92kJlZfqav+D4Jha+TpuUvU6rJTAiBJ7CTpABDG0ERCcbbsBAFZQOCBwLQAAcKwBnQEqSgO9AT4xGIpDoielJiUVKrDwBglnS0jLfnOZT+xzy+lw7ZlD+gZuIuTi4nfSfLQz73y/un/B/F30MPOv8d0f2HMV30bHlW/4/o9Ty/+R9wF2O4u7Y+CRn/p+nvxOlK/VG+z81v7j+ul6dP8n6JPU4+gB0yNrleM/4XzAe9P5F5WfyMZw/luzJ+2/GX8wPq/wx/Je6L/nOUaIb+7v6D8cvhX+r8XT8gOf+jx/yntGf8P/o9Dmbn/wvy975noqh16OPBkmXAj8yzpyRx4Mky4EfmWdORZKn7vqRH2fWqJG+5X89rEuN1wgww6TR7jAZ9KWSOacyzFNMAUxZ05I48GSZcCPzLOnJHHgyTLgR+QoakmuZ5euVGEcOtbI8Ih/qeGKGCj7eGHdm7erXjsLGt64ZrU6M6XHhv3rhmtTozpceG/euGa1OjOlx4b963MXVB4fCwWZ176VD1Ynv76vnwNhtnq625w6u0i2YJCfgvOcATlQa3rhmtTozpceG/euGa1OjOlx4b964ZrU6M6XHhvqX1VilxtbM18VvLFymj/Rfy3KInIKcrMLf9+djQWTtz9156Ml+Hgfw8D+Hgfw8D+Hgfw8D+HgfrenEwrkug6IErozP/8gvA6AjbsS6V+swItsLlNQLFmdHFBCj7zjwZJlwI/Ms6cNHFDEzbd17r5bgsbhGzU2aGByKTEClTP1xei7uDBlPoNdXKXOrXlNF67j//4fg/zmnrnwLJcCUUzBUsNmWBHRtB2uQAbsDX3lMAcCPzLOnJHFkumYFQ+J0n8p8UaTze7QX90V5OPCGn7BsyWc1cMQOrQKGhPerUUbjUJ3PoOmfyMGV/n5oNPnmR/iiYFrSFHxMGNJ0QDxWHE/OL3Leqhi7nRXWl2SUyJgDgR8yZ94jvcD9Q4x1OehGl/IgMzXgfeJi0TKuvXe8wrSRaosUBvakjeSBnl1zHwPot8gowEMygf25ZZIjPEU70c5km4zKSsbosIUn5Y9gT/Yf2PWRpjVP1gJE1HyGs0YrZGUtBnjpyRx4Fx9qasNJHE/8YB1ahPAKvTskGLOJeDPf5+PX0UGY6Gfk2ZShx+vxugOYYtohNJkIzmy0VAF7HbobjKO0YC+o2wQlMDkA3HlOaxQKNR18Zl+sOXR5Xet3KZwIZuGbjJEMF/CzwsmIjS6mH3ah4H8PA8uOrcQ7arAjWZp/zaTQzpqjjqf6rS71GN4zrGunaWfZZ8SqH/rhhwiIEip3gfcbvqs2m0a2xKC+tW67Rio89lYNouctH7qJUiQ6Wvy+SsGlSu2nHmdIwts0xJK6v9iU6/l1aS4EPIq397RPScnMJmslmQbZnqPvRnwzHlnTkjiPZ/WXJ88mtlI74n0SNtV+Jx2UkuOEU278aA1oI4K7tyxHdFEdlpM8HS0YhiNKHtc1AZ5wP/93NkKayrePGinlofhL6uO0FL2vu6qweEL2P+k5ZDMbamepwkhBj9V7Qmd7KmQL1xtLcUz1q5qlaCzui8nf3aPOUBWMMxWme+861iDS1HRl52DFwy4BabOaJkMuktjVA8jmyrGggcglJUAim2LE1VsmegfKhIZO/BuKFP6BUS4SpT1Jyw2EVPj+bKDNGXpwggUpE/N8NAeGxdKusStBuwjQtM/a+6hxBitiafm3cAZ4ErK+I7+RI0JS+39/5AOo/1b4K+t7nN0T1BM8Oo2hMhM+cNNk60nn3kYfV3rHRq/qSw7epmXunlp5YJEYj9CtZkmech/wakqmsx8kMQyYGiosI0eVkX755k+6ISu5BFLpdEuCwE9eTgAnmg/fhSqDRVFs4sNgGdA87XgOJahGIl0mCt5rYBGDj8OFECEG3FXZ5e+6rBLD5VyLkfGsD7GknW7Jz5siZGiHJv2/OWOeeI65A7+T7ZlDz8yBw1zmRirvDVHT1ej0ptw40utL6erGAyb8OnPMWHHQMpZ9mkNmlcoj6b3pAsm0wNsPXgotZY8GAuXsZjRGj2K/Olup2/obfyl6ZrzSnL7Li38kCbTmfb/0YLsynAN/3nBkdhUoPGvyjXIlhYd//1IwWxAutUjsgSjsITw/SJ0mlDZqk3abb9ZtEkpMyfId9LX//sj3c/RyW7UJgJJZ5ecfc3toLw/V1FfMRCs6ZgRqzLZTeR+1CGyVoK5zndh4+6U3B6b52y7b4vBtU4cku5iPSQveeLRAqXirG7B7Pa0gcZDe7UCIWanMM/nXDQXgJmnkpXnTYfDluVgax8ySUHZPjRkPqhWjpCyVIjspXd8j6P9dCxY9qI4H+6+mFjLeoPhuQ2ms7hq1+Akdwj4Z+b9YeJd/CfYh/1XUhzJzJWXEmKbqIAm7LnRDKjiR1qqs/tu8j9vGNGaIUAgamMpYjmipKGLgjQvdjWNJAAjyPcBDmtdORwMyo8qAiP6ixXZuuPE07ftur0YOW14qEGrPO2/jtFJSvY/f7SwOBLleuK1YuFX22bvGqTXmxn7yCVaHMiPj2T/msIlE3oqidoBY9MOQ+QsP6lP3qqW9bGRgsCcBxjrjNztxFOULQxJN4W8H+qDX2X5DrCkP5y5DbUWjdboWy2m+yUcKI0clrO8i5dlVtTMjbq9TmsV4Ax3okIH1KI03P5JGGc6SDM7bk7PJy5Vv0n3ZtRCuJ7qeyZuUuQ8AvTPNc1ZilBxRen1o2AqeInIZu8moQU/9bTAKfblIVEHx4LsbmAe+EVgytg5EBOebnraueUs5acqt/Y2fl5qDwP4eB9jDFea6JtzVfKNRjhBhSw+2mz9ss7dV42tSBkDLwRrSBRx31+LQdjijYBOwhXWGHVq7YmcgoC+9J/UJrBsNyBiQ+e9O8TOAhplDNzeCFMzrAWHIT/j3JZyszE5zZba80QtP4KY7WGM1LQUAbC9Y4NnY/9MAgnR6uFrmB2f6aSeCUOlWYkWJlRaMBGdJE4n+cedZSTcmuPdKJBzzNdVMVZSau0ZzRDpiZol3URGGpujkkSx8pmrCFMAWrbK+bZrnXYatMqP7989MxpkaZVXxidSXlXqu5tWxuJ7fNQ9wIwDung2o1Qepla00J5bsLEhr9iv2uCCMmxXAetlTQ13bYopmLY4UMI8Cfj3QQ/BKU+ENpIWCkhGQ8G/fHnWUjvTVLBmiOEOK2nVtFHkeG1xph+ZhEkcEdl4cAhuc2ezTTLLi22S14RudihYwsMdm7b22yqW0VZHBT1BvV0Dy61k3kEi1b1Gc9ILYxwfULMCgkPG7FUKGr4VBhPMBI3kQP8plN2u/CVLtgT3v3WVDu7ostieF7LIYPBqYxDir4b964ZrU6M6XHhMEg3sbycZ0eqndMLQeN7rXPqFBJOze18Suchu1dtKuOY/ULxcA7ngbCgNLggM58YBHVnqUwxdibvOvzcSBGNPRWZefxWDqn1FHT/HjwdGnRnS43PSPoX9m5/4FSnMrU2ZYDHn58p0Xg7Tv3Zd5rFjcsXUbTX+tQaQ2iW2P/xSTn5vcf3WY6+8h9H8lxvE8UvxWvfrO//ly7IBRiX80mLdIrlg+CKE1OXPx8Thaz4YDHXq7usFj+pIyAzsIReNJ+aT9h2N22WUUOCa2Z9HmrCzB04TKa+HtLSNdTWM8+9FVkp26/o/8vJHvC8om5Fyu4jPNB2zpP/sZ0xcPlNNrMa9JX8dvGqoxuTif5x51lJNybOXBNI3qZpIBLMt+5+KsGOaGEFtWwe9W9Q1Zk4XqK87vAoQzkyhXTuE7FROHEEvYIculkorqKQyjwWU19/Hi8kjzt0CHjvZoBPNBfejcJhisqpZ1BzmXvoSo/GRD43swaSoTlMUFJNnDWMHEe5xFL/KkdgpIRkPBv3x51lJNycT/OPOsg8jTw/reuGa1LAM9O+L3TI+MC3v5Ikmyl3xAiDGOjsFZXxJlOBmaoIGI9ppNajWOyEMgTJih/V7Eu1biXI6h5fLoyrmq5hFC8AkmsC6Y+bMgpg15fY+GKsBtob/W+4poB2lF649sTqYFJCMh4N++POspJuTif5x5x1lLRwFKfLkw8cKKSROJ/m5jSvweIYszW44G78/UYFH3lLT5EADSbDrr/ikRXqCsAfgpfQtelRdyZoA0YkXkoDOp3hag2a00FuoB7lFOlx4b964ZrU6M6XHhv3rhj2OvXB9mtTozpceG/euGa1OjOlx4b5GLMM6YWfQTMmXy2UycaEMj2bPhmOAQA4M+JeI3E/g70n/0Wjw371wzWp0Z0uPDfvXDNanQync985Zr1aU+bJiwXrhmtTozpcZkOhzUaffjQbGFjiNna3sxBEYKKtYYlWjlFFw5KxyyjHgXO4GPVNA3fvjzrKSbk4n+cedZSTcnE/zjzrKSbafVH3YVmSusyV1mSusyV1mStKg4nhLziNf3k3S4wIMl8/Dj+/Sbhc6TAQNcLlmqmIqOxAJvT7XfXrhmtTozpceG/euGa1OjOlx4b6x1ACVOzVl/euvaIZan4LjefK6PC8ePdCcz8oEN0jE0XBM7xtk/8qwv6jRE9wtXbI6PqhYFSkLugvOY5k4FZs7+Ql7sBzwftbzdrH+/9EqViI/euGayu0Sl63km5OJ/nHnWUk2/V171NIlqAD+50bDl4AAAAAAAAArLe7fchyQk4k3GL7LeM+++VyR6Thh2UkWDltZsGTDkIyN4gZFDtUFvOnq/cPXXEIS0AsdxPNpNb2YL1aLhRQ4YdLb1Rai1Tbhg7GKTAiqnI1FEGVBcdNYIl4LQdZAAAAAAAAALKlyjxr2x+2cuyaeDwPzEg97cpmgrQvA4jt3jY8gWbwAwUvsxMLbYIiLm8eWcTv0RASSabkZ7OrL6Wg6JLWsYEgXCkJBCns9zcgWFmutj5BYhFmPJtvcPLhngAAAAAAAJHVrc0brQLovyat9/ErzWckeYe5o/r1QnavGSwrfKyAIxA8iN/GDs5VMwRw+YNTDB8mPXpmiUa49Pn2jdydNy/Um7NEolZppv5xTpaB+EDkQ9BU2xJ3RqktH4+TGF6sQPmvOcGjLZieDnuCdpL/dmnzXEAAAAAAAQImqY37pAnbn39j6ssea5C9nwiZnI/fB3C4T+E1nFJ3S/HiYEu/c1h2F86aL/2HC/aSt5pXIbldwUKfXlLf3+3mQsQqkQa6UeAdR0Tk02wE0Yiha+ut1oOmfhKrRUhtiJXeXa4Pp9xlZBVEm8+fjpliOGeYaVIHPSueT+0AAAAAACldUFy8q/00KHbmyaQ+vBebXnvflu8Wt5OuM/cJu1eWB8xqhzHQ2VyJpdCoSEBSTUddr4+YnOXWNfAY077YutpFY1x53rdPzsmQFDVDNf6RvisIVBWNo3laSAImgXeLHzho1VUl5IcfnjatmFeSwRHnbrcRoEeCXqQHK3z+EZdCBL3NL/d/gIAAABnlXKzpcSHAzP9BSf5NF46o52BOmTGgroaQeRP3dL8N/xydkHq4coYCt7U0/9GykCARB5QV+ZHfTj1bMjbwmrUv96q69j+8qGSW3Ay22aoqQhgNS0nSTCKlg3AX9cMzjBaJFtJ8SXQW0xr5UI1iFLmXSU7iCOtotLMaQl1XSKP5wbNgZm/Dmc/K+85+NRlm9W065V+grKmDEHvqx7UORei2Ku2TzziJQn0skinkm74l7L9Do9b6m0X5w//4B5QD8qT9JhRB99rhk7dgu5HHi5Grxdhxw/8FJMLOcmgwORWAABX80PyjKeqUJgYve/P31t3KBd57duDYRtWEJmsaDDSPD0N+UGvL+tWjghr/91t5rz7BIe5BkuX2URqjsi3qq8+bemjtAN7LjB2rPWKFgMavRJnZS4nusD04RM38Zkgg9bvd5Kpl6UPlsaah66FgMZ4RfxDrpIxaiJRxWuT7/44uo2h/sNlHo1RxdqfnrzuYU+h5HmmfOX/4fDudmIucfQDMxOqmfOwe+g6FdGF7Gpa2hje2ZWaT0jzCmvX9QMlEUaY/MWYsvwNR5ggWo9b5S3wCDqdAAAUB1dl6neyfg/zhCwZ2vVNt0s6X65VkLl0oTVBPEylhFklzLr0HcuW5Z53JyTKRZ4iVw6lNrNq2ij7apOf7AfjiLaaFCzSQDWqc8nOo4VWeB5q7nPAqyoVbi3jh1ZOmcpU64t8knN1ZNomi+q9Whv3PicAlKEENkSv1ugdtGxIlXzMiP6UX3Km+YtkIbp5DwwZS/wyKg3xEfBRj2g3PiiZB8FPGW+THg6u/0XFSc7aslgZb8C/IrfoOmtDj7Uy/g3X3SmXqgi9E/j2QEYQ9OdhBSeOeimYLolM7bBF30+BXp6f4aSCtNiz1JmeI6+5PCdLX8MJz0S1R7MONSCPK81W8uBqYq59zvpNH4Q5pP43z1pbVrMFtSxgLb4rwk78Va7fqjPOUe8RQZq9uUXMM9HsQh8Ws+22jiX5ngyANr+JwGLILnl7HQB+54AZrDNCzWXJwFQcByMlTR96/OlUnBTedZ7SWfl+eGlMivs7GnGCT3qzVUaIrPD8KdU0cSCvGqt6zmv0fTnUiubz2Q+bxblEykFtHptNaZd+wdDCcbFjR5P0WwU+baGs/F5B81LVNtN7Cv0dfrwOzlcLNwQ+HnmY5LHs5ilnTc6Qt9GqLyJeMXsGmr5ETiNkC4AJUpAmuwJqf8FVuKNPCblZxQj3m6LokjpvjD5hqtt4l+f+lUkkx6sX1fJNjgAAQIazyRqtA5bZCLvHUh0ZNpwJofVih38A+/nVk9bF4YLQO7RmKX6I7yzrXgnT5GxErz7ubwTaHK1z2v4HxNfoKMyXNH+0Do0/w1zkkWl/40ZknpYXD4s3bD4cJ7skp/0NCTaNeVujufzrAPc1fnLC0MG3ZPHyq/3v9eSCy/Vy1GWK7A0k+V9Dr7yJHUsrE5xOkdUQsnDW60EjXDBB+fHthpEL8UGxbskgoRJ5WxTCLxBuiu2QCR51DSwXh3No9cOMQKPqcO1XUDp05HXgmjLqY+913JIqukVSpz+wXvNkLGNQAn08bGV889OS0yBjma1lCitaUcj0FQs0VULGLjOWSmQBWGs38i9KFpiUoPoJ9AjPFBYzIavp+EV+eLNxr053TuE2ayvsaXc3fVTqPE2S7MhDK4sQar7aiJtJye5S2yFaLlhGMFWs+L226X/zXmFdZrh6k8407r+Uy8GnGlBDkRpSeTnrn0cOqAzTaNd3zsFWCSWa6RSpOm7TEUIHejbNI8fFIjxykmx3i5vBlpduUouJu1d++R/lbzYi+122CAI9VokyJgTdl0F82ml7ftJL86HZIVFMpKTAMWHMMegYNKOGD4X7lCYdu/B1LRI0zjgIw7pLTOjyPlGtRhDk+gP7N8Xlh6wQzzrt+6b++24gFHJpYG6cwP5mj4QoIoc2co8uhInjMKBWhl+gsPGWH3o2gYup/ZSJkqkEzmuue6ig+NAFtf72SbWZDF6heX6KFB06iMIUkyLKdoPvycy++Za8/vN5eyiCw2Iek2pdTOUM9bR3y41UCbPY08TK9MZW3JAIQrdl+tF9KXjD722aRjf8guu0c0n4gwoqntEekAmXxOkyJjbab8o87x5LgCGZ3mxXag/uApdYMOlmR25cE51MSmu+bzGs1W0ZySg6yyC35mqp4I03lgo9Xf3hZ5W6FAJy4Ly8SmibswrrsKFVqAOFOTFbbdIcDyByYjIsTM+RF1buxgn2okFu4Xqm8p8VrXWeCyD8leiWH3L73ZvJIBPfCEOPaP5UgRGkie4aJuKP5tU+XsqqMpj9gy13uZwfP4otI3xErmSbIq3B9v1J6nOxhCYhU6y25hIFEat+r/97UWSZo3RNutfXAQPaKXX6uZVjMP073YAs/75hh4nMHoi8r7r0U4AIUC4uzahfSRCn601LMmil0IPoqey0/JYHFa1CSKfYY8728AEoN9i2pzNpTq/GG/ub1zTfke4NUTJg3iSYNTSZvElOw46RvrZljj6mWKJO8c4V1bH3xfqUQNiyqlRyXDV4MJjHws74RNr/OAQlGCtEoqTQNKg55hcWTn2vwZ1ru08f7u76ix3psvC7EJGn3rkL8AI7D1nHuNVILzLG7jIL0cgAdrhT1U37ptQcuChg9Bw8MqCHt683PLmuNorIpxzDcBbFXD/pcv0em4fv03JiDRd6cN8QL78zYUv1yiKnvKxI7TDr/qMDIYV0Brjw41tq+E1CcOLrV8gXknNhTRPmdHP/nnyYnh5ioZuOMpN0LlpcKaXKnREQJ1Oe/KZ5WwFqqVKCmBeV1DXV1jAosk3/wJNNpVX2HlMI6KsffF8MkPJIpApEUQK7Ny6uHS5CxcYP5rcwvPFJR0YQpsFmY7NniqxRbYgW4xggLmwQrL6vwn8kHP/KmdA035WDiwHnB6xpdIrh3+hLRyVF0WSGzS4oro1vLM6k0bv/dR0CfwrH/zEbxfEKaUjTHT/13Hy2sZLgSSc0rOwlpcB8ABQLInf1j4Y7cIAG1o6ncItVpIMtrpOYf6rDZjYkilHs8APYUugszN9ziAZBsiv8WwkyTg7vTF3QEElTgrMM//1M2nnQH4n1heN3v+876262uSZag3SHXbcVY0XlQQNUOiqtKwc/WCkpt1NnYNgrky9dmuLV8MxAE2GFmbf7v+OhAtqobzvILTezvQHezbhfXWvXWaq9wSfe+zhtu5Mw8t9xl23pZ8JhVXaAJRh3CAokw47pumZ1Gn7iwIP7Lxk+AMP8XBV9nLdGnebY5PeVJV0p8K7603QkT3mtMSd4cqVp1wmYq+j7QhxE9p4oSYc8CcteVtN3kTL4BWu8H9E6e2wIFUBTKOWMLjRSFULRGwGidRUaKGtSZ38vJn24gdI4ySLe1LdOB4I+0rHmCrOgTxBZO9VtMN644rkaBcZtjvUf/yEVGZvyv4MykJn8gcEOrDygQu3YGa+/G5W7yfTaShZHPpffwNb9IfH/jbUTkUSLMU8XUZwDgIKpe7C4A2ADnoNcGw2J/lqTE6JLK6rbqY/HQdG0vlJqG+C9mbmg/MTRX9I80EViq7pKhVGsrIgCl2BXua5Ch73kHyVvLFypso9JeT2KkjCZyEfKkHcUFm/2Z7Y1u/vTIOSJKngyljIdCSUiei4XyqdxZ2vf+DrWQTf6gfVityFf/mo8/YPXwCAVe3vLRL8JuijN48745R//Grf+f/Zj8+omFqM7EvwAB8g0JwkOO40rOa9ZbsU8LZWrRMZ0T6TAd6x2wOavRF1IllcWaCCNlLwnmDRleDfRGXeg9S2M7QjwHGF7HRZejyvVq3JlyCE82F9QPc2zsTJbGIUNwADjJWUQk1LyxtkH0xwJE2ePpRL6G3Ch4kwxeubmU3oxuE5Dp73cfrEsRi7Q4OIloMp7L82A7BTH5rbVuum4PAnuXSi29m67IPDj+G0/05hRSUv7coL6hbkMqaRij8X2NycrdveKY1Vl5TQpNR2u/GgHbyCbjVrj5SLSX1/jZrfeCVKhYbY1t+iVievzRW0VnXctKPvmZK6lXlR3s8bvONepBhT8DH++DmGDCSQ3fjUAnPlGPlH1nqIe/XCj7Rkq//70TcZ3yqzaCCsK7UmLy0SHK9uq8FfQUmRVA71jk4n5pQ0bPssC1SFkWcs69/ja52twezyVZDmqYtuvbpAZrK6jI7wmDsFKar5pOB93bM4zXcyGHdODWFg7z4YMb33u9OCiJQKysMbS7KiImpgFvvt4TTGmF+nwI7LpAgG3+ch+hbhK+Q2rE/6Nv/BezAqhc+U67dBz2GR7zcuEik8CdfMrhMW7MUZMXdUA0lFsRZFYBPPBk0Fb8tcFsfIWBISshdlWeQ9RhiSReg4kRIAAc5U9eE7Soq18y1b6zoKz311YgvtGaZRcBm7ja9E3Bq5uZLEoeHK/Bz5JIjgF3azxL3gWR/tf8J6g/NsyThAAwr76wfdeqZwg5HXM1tZAXO5lNnfvquarlRAfIOhR9DStGcxQgRSp9tRXZR1XTwpJl74/WGSUCxf9d1il+lrBR430LHnHqDoPtvTH5z8qboEJy7SyQU4BLqJRjDBwgzzGbdiDKSa2FfTKdSuZqVoAnJW/FfNKdTRZZwwEYOc33YSfvppKlKAqHiHpxGMcLnMPiSLbIyX+tk4vWROP76VdLBZ6hEpfrnTUVPvVRNH+i4mrsQ4W27Kltm3RsjDUypdzIyiBFgzjBrMd3aR7RaiPUxTQvdleLB2FIBHo5pizGBdMSgIegRRq15LL/urqIUg7isaxlSrDL2mscHBbFtDao2sk3JTWGzlxvXuSBuTXZkZg6incdryDiGPoDEn935aC0RMHECvh8mN6TVjo7w6TdFBy9uWp0C73ijyxJ8kKbXrrzCn7mmDtkVV2nbWOgWGBLCjX8K+6qTCtkszRl6Zt88xLQj/LaIw0IKHra7CIjZxTqQXt7Jl9qSbDIHxWmj2gkhxZ7XEDv2VY+9eciweytDpF+VsN8o9IcoSPzT0i9AnQe1dFeQAACSD2HJG34zx6QbaoK8NPcgzKMuCW8K1XjcQKO/6sum59mKqQ3KqnlnKTJLoicGVusHTk8kO/hGghNCGNH5JCAzijQDa2P8zruAjnbw07/2fdCccJtj8uz7fvb8ZI7kxHFeR/9VgUj5DNHyVUjVhiuCYyLqLmBIvITkPQ4uMqnFF1kmKFtP2M3qyUz6rwdVabkCLDeJ3mjVcuV04sA6h4/dGnx6EnXMPAJWwTvjb2ERQsVsZkT4j7R3q7I2/Jbu77xQey15VqJ+uFMiGePbtm26Kdonkv6nkbOfAhEFm0toRqu4+Fzytgci9+kPEmSYK1BNs14+2iFhj1nQE7G5vt7KL3Y5xYU/+DNqeJQBUo4BSJKj6x89wyfeFAtt8zYqNqn6pZYYvJHg9GAQx86T4IQkRk+g3PaJegZlNKEFuq5Sk6Zhy6GhKbPrPzX3DpoubFmjUdqQQS5LGALPL+Nw9rzJA4SJhB+nmwUSt27A9tRV1s2QQueKLcFxHWLlgpJ0OZY0DJNeUo5BHZfPd1SQXnHTTk6l0BrYSpGmJtu9PNYu+egGA1BIWIAZWZIKATP4wUCVEg2GT5Ydhckf/uU/7Cv7ipfwBjEvRqbOanMzHgAAS/1QWLOCSb6EA4xCgsmgNgj4ceo0Nog2Lyad8dLTzN8JWkX3wQ3E/pUBFeup+Hm2uB0hXqGzq5DnSfrTaXaeMj/kWrWSJv3h4vv1Q9CHU3yruLz1ZGHOHvzH9x8d+y+7Q8VW/GPihlkP7XvkbS3ZR1hiw2gD5nYxoAUs2isp2IiVhjYsYutLDolSIbxq9u2AO2vdvFFnMVmmRXh6yE63LzsbdqwLQXEfYSNzfIITsztPvu8hmvfDmRzJv0O+b60LoOi6tx0B7P0su9Ff3IuiCx4QM5EM8+siINSofRdx97MqnGbYALL95iqzvsK4kE9V61F/2p7+1Jv/JYTxl+2oOFqT1HXg+e8Ciax0XXnznz6NUBirbDreCJL474UquhWljkPIYdugvKoaXk5elfO/0IxjH73EaTyvpDa5QGPaabb+EjYNY4SNg1ftGbeo9vdRgH52XP1mRqLezliCHOjx4DihW179OCrzj9CMXQ1RgMGT8rVuYt3LhAWFg8hu0aZ52wnfpapjDQbmWQ7lkjzdOitxYctkA/DT9lzDRsu/nh/LMt6oByZo+GNizhTJTl4Z4hAi93b+I73YKlFC5r9hVCct+J18I/XKDEOCAX787w/PMwYLo10pSdKdPZMa+p2bEM1D8+kCPEp4gBtbKv8vvD7wWg+wsHz+Aq4Jd7YwVXw7YJe/EnW7ecZ5ef93a0BmaRXN6flgbj9ZIACU2fcnsEFE8Fsu4aWOBmEA5wa1PSFeNt1hziLfHMPu0m3UP/Vz+g0ztTXDCBDp7JE0oCu+dZMoi/N8lqUI5AmVzcRdhNM7UOhSDJV4iCSsr3up3oejCaycLbDvxaMfNxGUlDB7bWUttSBlmxxNlLc/b+OQ8cwvLrCDwAAAAABPec59z+oGizthlkjL2WpX6Q8z0wceiBJiW8z0v/R1gMqgNo40GY5krw6j/H4Q+EBI2eGyBPxan5FmWvPj9VmbWd1pORM38l4smERSJjET+rrRtrbK3jzEUyPR5zMYbFwGO1KqXVCSoO5IM+iPL98OT1a2VLBR6lGEZmTlotGPYFX+2ZrM/FAEsI3N41XR/fSvL1WSNNHWc4sgQHrdDXu4XzSk5imkSLpZVNnm5lFMxf2IATdjnToITH+3xsZJjgRSVUBF5wMwyYWeNpGUaCvtmephrXBX/roti3wF/iqfDpKwRJdv21ZGQGyM4YF/Tg6C3MYpcmPWWRz904xzlpe+UHeKWzSfHpYcvwDXNvzR67MXj43gKHtrtmByGdirNoikl2ipw5KbQZAA0lXgkT7Tet5aojN0lb4nAH5ifrFx093rHDw1GJMJYc/qEM0RHQvU8GrS4gkCdPf/xKhdIqF7MQ5F+ZW6lj9PcceaAhpZwpK0zsGscJGwaxwkbBrG91XO/fn0fh3OMa8c0LHoyaHcu6upEq114MQtjaiO1hSP56fpe8ZiGH1NfDGYP/YKiA2WD4eqAzTdxoXyW3Pbf+QNeOfDhu/KaTVdHRndWBvXyCT+wKN3L1ywF5pGkBl7h+rsgclUQ/H3CHgrYn9O7KtTkgmq44k7peQ6pAvyYtw6PcdOBg9AJrYnFpPs8ng+YEWMBODb0FDPTiDtesXyl5JP5dYJaRS8fcX/Vw/y5RCQt/Ex9DD1wtcixOZlzhs1gQ8jqVqwXsUA2MSWYOYlWs2cQlgp5080nV4VLZURjiHW5rklVb9Y4CUptKHmm4KHMulCFxfaD54UP9QoTJrcyr4oDZqaBe3NlG/ij8zpUytkABDVg73wnIL1awvC4ZuRhjDbLYZvWgaqPY0hSc4IW2583W6UkTi+O5HT+5tCWauVMsdUQmZJKmmIblN0IP6H13gOaD8eDlbMWkYGK6a43MbHUBVWfys+qRVkrPQCe8xAAAAC8Sz5cP4VL/nyzdEzWxoYAlEuWcLE2hKBbaeI3FniDxuc5rPtyJL6eQ0pnqLw3C0OlWEDtHMhzif9Sjj757h75QQcHMVIlp6PlZuX/uyer84qmoydNCbpyXjfEBr/4y18asvyg8uWYkvRm/yvh7Tx5eTcSjFm9uiaqEDF8CMLbIbmMKDB/VU9jFbL/g+DPB0nZ3Xu8Uzpp/iDK9AWL8HSYFIkR5sCdRMtsU73f1rsY6rQESTedHLu95l3HZ73R3MbwkMMXpvB//6tR8FoSm3RU5oxeuWUsNdwNHkcbQmzauhWgpO4+LqPyJHlPFMRlPunm+AoAM93/cCislCh3CXKzIKXxqT4dj6p01tbitBmh/oXl7NeoQhuE2AGDxDoAAAFpxh+vOOUqaQIyKLpjsS6xbMt4ZdvUvPufRuriHS8SPp5eEvKn6MpBBtlWtxVbphygMobyBoC69zUp9NeyS76kYxQxQQK8yMs7bVtHMdJOfrx6/Hx0U6I2O4xPzm98v+J2T5rKXm79hwKljh+gdeX0iMOeMrIfroceCNZ30HU1nDwi7WvMmR+744hLtyNxj7uM5j/XxZhfhKLigsRp7nMtq3G/OYq0PU0qOhpa+czTFCCEJGLuIE4s35GpT0/+RwYnc2nFmqRvsjp6B1jPXUH4CqekcjEcSRFo42DQlmZ5MD91zNG0lYgvEFfq1X4dVSBYqU/1FgO5RyYNplZYO0yQ3QNmAt5okhLLixV6C9nWEuMrEBftomayLxE5oDctEB/N5NZ2aFj7vBrkbWXgoUkj5eTrPthpZjy2/QmW9CzTnW+WRh176RqFE8hscAAAAAAOdzFpe2Eewf7mQAAAACOmQtDc608ZJDm1bT6hsUHzhwIlMaw7UP0IYvL0R85nid43l6r7Tvf4bLumUdQutwjH8kk/L3DW9n9i/2AC5yf63nGNuT24gYsD96B1NTqD2grO37tBUpgdtnW/7w7/XoeZTz/owB2zz7wodyYuKYCndACsOljOKP7RZYw1WJ+nM7WaK9aSE5MwruoRoXJGsX+GfCwrxK97QY1EcL0ZGHOFperF1zukXaYvBWXofhys/PIqTi+cBdzP2Spbs3gUwAAAASF2CeAxHzFgAAAAGLtblxNrfQC+oHQ/xppHjJaYUbfWwXsuh2C506ZsY3iOChxuzy/urgKMGIr0WtUS1H/cWFtG3DlMlsrIGmFnbqNHhUcdvBvm2kd46LAW15csimX0SVLg8O6vV82dYMh230mmBx5gAAADER8Ag+Pu0Ba450Tg6S0AAAAMhMF7qOZ/fHE+8UZS2zp8J5tokgb5BbyeLNsnwrEpgPgHKFJTuD+km0bL/Uiv/kc6Fzi/HppNmjVVxLb9NJ8gQ0YegzRlVrjLs1P+imHFaeYGV9hEjzNb0uxJ/+E1CkhfYXVG/TAg79aJiUpQrE/G4S0ekdiudrgwhioB+EzVQAAAABmNhcWmgAAAAFV5QqxBvX4e1eaheeBz8esqEWdeCPWXUFqAZPDjhTs/re313E79HwbwspsXW9VxmbzRPkgtRhfu7k2EwWxU4U8EA/hPZTACu3+3gzg4FrdXavbrBMQjT4oezLen4D9zPqTs15gDtUEIT+IjxTwXc0JdrAuNDLKaXjgkYCXuNZiTORkdT7sLSoN6p9F7RkAlyNoMJ34pCd7TKJqWEydf5pI+hpOD+KvtUVo5BmoLa8rdnCTeE2cjc/dHQu3jVAAAAB5sSlxb7/vBmneM8faaZRNU9q6+w0tXau6tx4R+Kg2OU/9rnxT8g0TC6wAcMwzYX7uq4/Dz/iinoP72Pj5s9jl/9UovuWIovtf+yP80/mKqG/ptwzpT8t9XqHOsJ8n4uK8Y8aKuz6//Sw/y40UY5enlvsgjZfwZ662yW380RUtrZ06ilq+byB/aK5rBl9OWWznvF/eLE35v7vrvAe84f/EIKf6ZT+fqIP4XLeR1U/a9IoD/c8vV/GgovXxG6nV34N/sugTghs3S/yEuJP+V/Bf03SvutS8dvEsf6D3/XH//5flHkvB//u1VhFR3CGbOypBnUx9EcXMzsf/iPw/8B5P4ADm/32Scrofqs/5lUeCITjuyctTpGj/CMgxx4pVvE+/jlH1ViqH54W/vxQgy/SlmT+20/uuGm+K16IVLf47g/tMmnezi+eCrTtC+8aWi8Y5Oe9DB/9y/6Gi7/+w3+bD/hmDUGpvB+6P/BA3Y61W+8rgtj/4P4duXON3+THTRkQ4wd+p2X3uI6xKwHM12egNKBiRWTz7JC/zc/xNIF/VSqCVws+kwQ0KUooC1TV3SiJ0F29AAvXRHPIFlbyB7bZPubtFCo26s3WpukbWf80y2gIYp67bvpFfk9MdhyCv8rzc+6DUw7dB/8MjvHAefQq2wG4hv8nWVOY/5f/enVQsi70ApwCozGJ2wg+xhni69mz6/b3SOa4B87NfbCt0H77DCOyzpaiEiXBFBdhy1wjpxq4CBxokbvGUDeWp6jHX/zBcSltxuMdfKhG98P9f4wSIU4NsFkNg+zgbM++CepEsItMJ6twjkxcFs9v5xSZwoK3gsULwoOvqktfg1AAAAA==" />
+          <div aria-hidden="true" class="fall"><i>&lt;/&gt;</i>
+            <div><small>Development</small><b>Custom Web Applications</b></div>
+          </div>
+          <div aria-hidden="true" class="fall"><i>◈</i>
+            <div><small>Architecture</small><b>Backend &amp; APIs</b></div>
+          </div>
+          <div aria-hidden="true" class="fall"><i>+</i>
+            <div><small>Healthcare</small><b>EHR Platforms</b></div>
+          </div>
+          <div aria-hidden="true" class="fall"><i>✓</i>
+            <div><small>Productivity</small><b>Task Management</b></div>
+          </div>
+        </div><a class="hint" href="#about">SCROLL TO EXPLORE ↓</a>
+      </section>
+    </div>
+    <section class="section" id="about">
+      <div class="eyebrow">01 / About</div>
+      <h2>Thoughtful engineering.<br />Useful software.</h2>
+      <p>I work across the application stack, from backend services to responsive interfaces. My focus is clear code,
+        maintainable architecture and continuous learning. Based in Pakistan.</p>
+    </section>
+    <section class="section" id="skills">
+      <div class="eyebrow">02 / Toolkit</div>
+      <h2>Built with the right tools.</h2>
+      <div class="grid">
+        <article class="tile"><span class="num">01 / BACKEND</span>
+          <h3>Application services</h3>
+          <p>APIs and organized business logic.</p><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span
+            class="tag">MediatR</span><span class="tag">Clean Architecture</span>
+        </article>
+        <article class="tile"><span class="num">02 / FRONTEND</span>
+          <h3>Responsive experiences</h3>
+          <p>Component-based interfaces.</p><span class="tag">Angular</span><span class="tag">TypeScript</span><span
+            class="tag">JavaScript</span><span class="tag">PrimeNG</span><span class="tag">HTML / CSS</span>
+        </article>
+        <article class="tile"><span class="num">03 / DATA</span>
+          <h3>Data &amp; integration</h3>
+          <p>Relational persistence and development tools.</p><span class="tag">SQL Server</span><span class="tag">EF
+            Core</span><span class="tag">LINQ</span><span class="tag">Git</span><span class="tag">REST</span>
+        </article>
       </div>
-      <a href="#about" class="scroll-cue"><span></span> SCROLL TO EXPLORE</a>
     </section>
-
-    <section class="ticker" aria-label="Technologies">
-      <div class="ticker-track"><span>ASP.NET CORE</span><b>✳</b><span>ANGULAR</span><b>✳</b><span>SQL SERVER</span><b>✳</b><span>ENTITY FRAMEWORK</span><b>✳</b><span>REST APIS</span><b>✳</b><span>ASP.NET CORE</span><b>✳</b><span>ANGULAR</span><b>✳</b><span>SQL SERVER</span><b>✳</b><span>ENTITY FRAMEWORK</span><b>✳</b><span>REST APIS</span><b>✳</b></div>
-    </section>
-
-    <section class="section container" id="about">
-      <div class="section-heading reveal"><p class="eyebrow">01 / ABOUT ME</p><h2>Turning ideas into<br><span class="muted">useful software.</span></h2></div>
-      <div class="about-grid">
-        <div class="about-lead reveal"><p class="large-copy">I enjoy solving real problems through thoughtful engineering — from designing backend APIs to building clear, responsive user interfaces.</p><p>I work across the application stack and value readable code, sensible architecture, and solutions that are easy to maintain. I'm continuously improving my skills and exploring better ways to build software.</p><a class="text-link" href="#contact">More about working together <span>↗</span></a></div>
-        <div class="about-stats reveal"><div class="stat-card"><span class="stat-number">01</span><span class="stat-label">Backend & API<br>development</span></div><div class="stat-card"><span class="stat-number">02</span><span class="stat-label">Frontend<br>experiences</span></div><div class="stat-card"><span class="stat-number">03</span><span class="stat-label">Database design<br>& integration</span></div><div class="stat-card"><span class="stat-number">∞</span><span class="stat-label">Curiosity &<br>learning</span></div></div>
+    <section class="section" id="work">
+      <div class="eyebrow">03 / Selected work</div>
+      <h2>Software in practice.</h2>
+      <div class="grid">
+        <article class="tile project"><span class="num">01 / HEALTHCARE</span>
+          <h3>Healthcare EHR Platform</h3>
+          <p>Contributed to patient and clinical workflows, billing interfaces and backend services. Details generalized
+            for confidentiality.</p><span class="tag">Angular</span><span class="tag">ASP.NET Core</span>
+        </article>
+        <article class="tile project"><span class="num">02 / PRODUCTIVITY</span>
+          <h3>Task Management Workflows</h3>
+          <p>Worked on assignment, priority, status, scheduling and filtering features for team workflows.</p><span
+            class="tag">FullCalendar</span><span class="tag">SQL Server</span>
+        </article>
+        <article class="tile project"><span class="num">03 / COMMUNICATION</span>
+          <h3>Messaging &amp; Collaboration</h3>
+          <p>Worked on conversations, channels, attachments, participant and presence features.</p><span
+            class="tag">Angular</span><span class="tag">SignalR concepts</span>
+        </article>
       </div>
     </section>
-
-    <section class="section skills-section" id="skills">
-      <div class="container">
-        <div class="section-heading reveal"><p class="eyebrow">02 / TOOLKIT</p><h2>Tools I use to<br><span class="muted">make things work.</span></h2></div>
-        <div class="skills-grid">
-          <article class="skill-card reveal"><div class="skill-card-top"><span class="skill-index">01</span><span class="skill-symbol">⌘</span></div><h3>Backend</h3><p>Building APIs and application services with clean separation of concerns.</p><div class="tags"><span>C#</span><span>ASP.NET Core</span><span>Web API</span><span>MediatR</span><span>Clean Architecture</span></div></article>
-          <article class="skill-card reveal"><div class="skill-card-top"><span class="skill-index">02</span><span class="skill-symbol">◈</span></div><h3>Frontend</h3><p>Creating responsive interfaces and component-driven user experiences.</p><div class="tags"><span>Angular</span><span>TypeScript</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>PrimeNG</span></div></article>
-          <article class="skill-card reveal"><div class="skill-card-top"><span class="skill-index">03</span><span class="skill-symbol">▤</span></div><h3>Data & tools</h3><p>Working with relational data, persistence, version control, and integrations.</p><div class="tags"><span>SQL Server</span><span>EF Core</span><span>LINQ</span><span>Git</span><span>REST</span></div></article>
+    <section class="device-show" id="showcase">
+      <div class="eyebrow">Software in motion / Interactive previews</div>
+      <h2>Software that works.<br />On every screen.</h2>
+      <p>From clinical workflows to collaborative workspaces, discover software designed around real business needs.</p>
+      <a class="btn" href="#experience">Try the interactive demos ↗</a>
+      <div class="device-stage">
+        <div class="device main">
+          <div class="laptop-screen">
+            <div class="device-top"><i></i><i></i><i></i><b>Clinical workspace · Demo</b></div>
+            <div class="device-content"><small>OVERVIEW / HEALTHCARE EHR</small>
+              <h3>Good morning, care team.</h3>
+              <div class="device-kpis">
+                <div>Appointments<strong>24</strong></div>
+                <div>Checked in<strong>8</strong></div>
+                <div>Pending<strong>6</strong></div>
+              </div>
+              <div class="device-panel">Weekly appointments<div class="device-chart"><i style="height:40%"></i><i
+                    style="height:65%"></i><i style="height:48%"></i><i style="height:90%"></i><i
+                    style="height:72%"></i><i style="height:85%"></i><i style="height:55%"></i></div>
+              </div>
+              <div class="device-row">Patient A <span>Pending</span></div>
+              <div class="device-row">Patient B <span>Checked in</span></div>
+            </div>
+          </div>
+          <div class="laptop-base"><i></i></div>
+        </div>
+        <div class="device tablet left">
+          <div class="tablet-camera"></div>
+          <div class="device-content"><small>WORKSPACE</small>
+            <h3>My tasks</h3>
+            <div class="device-panel">Today<br />
+              <h3>3 tasks</h3>
+            </div>
+            <div class="device-row">Review API <span>✓</span></div>
+            <div class="device-row">Update UI <span>○</span></div>
+            <div class="device-row">Test queries <span>✓</span></div>
+            <div class="tablet-summary"><small>WEEKLY PROGRESS</small>
+              <div class="tablet-progress"><i></i></div><b>2 of 3 completed</b>
+            </div>
+          </div>
+        </div>
+        <div class="device phone right">
+          <div class="notch"></div>
+          <div class="device-content"><small>COLLABORATION</small>
+            <h3>Messages</h3>
+            <div class="device-panel">Team workspace<br />
+              <p>Project update ready.</p>
+            </div>
+            <div class="device-panel" style="background:#f0ebfa">Thanks! Reviewing now.</div>
+            <div class="device-panel">Type a message…</div>
+          </div>
+        </div>
+        <div class="device-fade"></div>
+      </div>
+      <div class="device-caption">Illustrative software interfaces · Fictional demo data</div>
+    </section>
+    <section class="lab" id="experience">
+      <div class="eyebrow">INTERACTIVE SOFTWARE LAB</div>
+      <h2>Don't just read about it.<br />Experience it.</h2>
+      <p>Explore working interface concepts inspired by my software projects. All data is fictional.</p>
+      <div class="labframe">
+        <div class="labbar">
+          <div class="window-dots"><i></i><i></i><i></i></div><strong>naseer.dev / software lab</strong><span
+            class="lab-live">● Interactive preview</span>
+        </div>
+        <div class="lab-shell">
+          <aside class="lab-side">
+            <div class="lab-brand"><b>N.</b><span>Studio workspace<small>Interactive playground</small></span></div>
+            <div class="lab-side-label">APPLICATIONS</div>
+            <div aria-label="Software demos" class="labtabs" role="group"><button class="active" data-demo="ehr"><span
+                  class="tab-icon">✚</span><span>Healthcare EHR<small>Clinical workspace</small></span><span
+                  class="tab-arrow">›</span></button><button data-demo="tasks"><span class="tab-icon">▤</span><span>Task
+                  Management<small>Project operations</small></span><span class="tab-arrow">›</span></button><button
+                data-demo="chat"><span class="tab-icon">◉</span><span>Messaging<small>Team workspace</small></span><span
+                  class="tab-arrow">›</span></button><button data-demo="api"><span class="tab-icon">⌘</span><span>API
+                  Architecture<small>System architecture</small></span><span class="tab-arrow">›</span></button></div>
+            <div class="lab-side-note"><span></span> Local demo environment<br /><small>Sample data only</small></div>
+          </aside>
+          <div class="lab-main">
+            <div class="labbody" id="labbody"></div>
+          </div>
         </div>
       </div>
+      <p style="font-size:12px">Illustrative frontend prototypes — not connected to production systems or real patient
+        data.</p>
     </section>
-
-    <section class="section container" id="work">
-      <div class="section-heading work-heading reveal"><div><p class="eyebrow">03 / SELECTED WORK</p><h2>Some things I've<br><span class="muted">worked on.</span></h2></div><p class="heading-note">A selection of application areas and engineering work. Some details are intentionally kept high-level.</p></div>
-      <div class="project-list">
-        <article class="project-card reveal"><div class="project-visual visual-health"><div class="visual-grid"></div><div class="dashboard-mock"><div class="mock-sidebar"></div><div class="mock-main"><div class="mock-bar"></div><div class="mock-stats"><i></i><i></i><i></i></div><div class="mock-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div><span class="visual-label">HEALTHCARE / WEB APP</span></div><div class="project-info"><div class="project-topline"><span>01 — HEALTHCARE SOFTWARE</span><span class="project-arrow">↗</span></div><h3>Healthcare EHR Platform</h3><p>Contributed to features across a healthcare application, including patient workflows, clinical data, billing-related experiences, and backend API development.</p><div class="tags"><span>ASP.NET Core</span><span>Angular</span><span>SQL Server</span><span>EF Core</span></div><p class="project-note">Project details are generalized to respect confidentiality.</p></div></article>
-        <article class="project-card project-reverse reveal"><div class="project-visual visual-tasks"><div class="task-board"><div class="task-column"><b></b><i></i><i></i><i></i></div><div class="task-column"><b></b><i></i><i></i></div><div class="task-column"><b></b><i></i><i></i><i></i></div></div><span class="visual-label">PRODUCTIVITY / WORKFLOW</span></div><div class="project-info"><div class="project-topline"><span>02 — PRODUCTIVITY</span><span class="project-arrow">↗</span></div><h3>Task Management Workflows</h3><p>Worked on task views and workflows covering assignments, statuses, priorities, calendar scheduling, filtering, and team collaboration.</p><div class="tags"><span>Angular</span><span>FullCalendar</span><span>ASP.NET Core</span><span>SQL Server</span></div></div></article>
-        <article class="project-card reveal"><div class="project-visual visual-chat"><div class="chat-mock"><div class="chat-head"><i></i><b></b><em></em></div><div class="chat-message left"></div><div class="chat-message right"></div><div class="chat-message left short"></div><div class="chat-input"></div></div><span class="visual-label">REAL-TIME / COMMUNICATION</span></div><div class="project-info"><div class="project-topline"><span>03 — COMMUNICATION</span><span class="project-arrow">↗</span></div><h3>Messaging & Collaboration</h3><p>Worked on communication features involving conversations, channels, participants, message states, attachments, and real-time presence concepts.</p><div class="tags"><span>ASP.NET Core</span><span>Angular</span><span>SignalR concepts</span><span>SQL Server</span></div></div></article>
+    <section class="section" id="contact">
+      <div class="contact">
+        <div class="eyebrow">04 / Contact</div>
+        <h2>Have an idea? Let's build it.</h2>
+        <p>Let’s discuss your project directly on WhatsApp, or explore my work on GitHub.</p><a class="btn"
+          href="https://wa.me/923425464039?text=Hi%20Naseer%2C%20I%20would%20like%20to%20discuss%20a%20project."
+          target="_blank" rel="noopener noreferrer">WhatsApp · +92 342 5464039 ↗</a> <a class="btn secondary"
+          href="https://github.com/muhammadnaseer039" rel="noopener" target="_blank">Visit GitHub ↗</a>
       </div>
-    </section>
-
-    <section class="quote-section"><div class="container quote-inner reveal"><span class="quote-mark">“</span><p>Good software is not just about making things work. It's about making them clear, reliable, and easier to improve.</p><span class="quote-caption">A PRINCIPLE I BRING TO MY WORK</span></div></section>
-
-    <section class="section container contact-section" id="contact">
-      <div class="section-heading reveal"><p class="eyebrow">04 / CONTACT</p><h2>Have a good idea?<br><span class="gradient-text">Let's build it.</span></h2></div>
-      <div class="contact-grid reveal"><div><p class="contact-copy">I'm always happy to connect with developers, teams, and people working on useful products. Send me a message and let's start a conversation.</p><a class="email-link" id="emailLink" href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com <span>↗</span></a></div><div class="social-links"><a id="githubLink" href="https://github.com/" target="_blank" rel="noreferrer"><span>GitHub</span><span>↗</span></a><a id="linkedinLink" href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span>↗</span></a><a href="#top"><span>Back to top</span><span>↑</span></a></div></div>
     </section>
   </main>
-
-  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">N</span><span>naseer<span class="brand-dot">.</span></span></a><span>Designed & built with care.</span><span>© <span id="year"></span> Muhammad Naseer</span></div></footer>
-  <script src="script.js"></script>
+  <footer>© Muhammad Naseer · Designed &amp; built with care.</footer>
+  <script>const story = document.querySelector('.story'), hero = document.querySelector('.hero'), scene = document.querySelector('.hand-scene'), hand = document.querySelector('.hand'), cards = [...document.querySelectorAll('.fall')], reduce = matchMedia('(prefers-reduced-motion: reduce)'); let mx = 0, my = 0, sx = 0, sy = 0, p = 0; const menu = document.querySelector('.menu'), nav = document.querySelector('nav'); menu.onclick = () => {let open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', open)}; nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false')})); hero.addEventListener('pointermove', e => {if (e.pointerType === 'touch') return; const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5}); hero.addEventListener('pointerleave', () => {mx = my = 0}); function render() {const mobile = innerWidth <= 760, r = scene.getBoundingClientRect(), range = Math.max(1, story.offsetHeight - hero.offsetHeight), target = reduce.matches ? 0 : mobile ? Math.max(0, Math.min(1, (innerHeight * .30 - r.top) / (r.height * .8))) : Math.max(0, Math.min(1, (75 - story.getBoundingClientRect().top) / range)); p += (target - p) * .09; sx += ((reduce.matches ? 0 : mx) - sx) * .07; sy += ((reduce.matches ? 0 : my) - sy) * .07; const dx = sx * 10, dy = sy * 8; hand.style.transform = `translate3d(${dx}px,${dy}px,0)`; const w = hand.offsetWidth, h = hand.offsetHeight; const ax = hand.offsetLeft + w * .47 + dx, ay = hand.offsetTop + h * .94 + dy; cards.forEach((c, i) => {const a = Math.max(0, Math.min(1, (p - i * .12) * 1.7)), cw = c.offsetWidth, ch = c.offsetHeight; const initialX = Math.max(4, Math.min(r.width - cw - 5, ax - cw * .72)); const x = initialX + Math.sin(i * 2.2) * Math.min(12, r.width * .025) + a * a * (i % 2 ? 16 : -14); const y = ay - 7 + i * (ch * .92) + a * a * r.height * .65; const rot = -7 + i * 4 + a * (i % 2 ? 14 : -10); c.style.transform = `translate3d(${x}px,${y}px,0) rotate(${rot}deg)`; c.style.opacity = String(Math.max(0, 1 - Math.max(0, a - .88) / .12))}); requestAnimationFrame(render)} render();
+    (() => {const body = document.getElementById('labbody'), tabs = [...document.querySelectorAll('[data-demo]')]; let tasks = [['Review API endpoints', false], ['Update appointment UI', false], ['Test database queries', true]], messages = [['Welcome! The project workspace is ready.', false], ['Great, I will review the dashboard.', true]], filter = false, run = 0; const esc = x => String(x).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); function show(k) {run++; tabs.forEach(t => {t.classList.toggle('active', t.dataset.demo === k); t.setAttribute('aria-pressed', String(t.dataset.demo === k))}); body.style.animation = 'none'; void body.offsetWidth; body.style.animation = ''; if (k === 'ehr') {body.innerHTML = `<h3>Clinical overview</h3><p>Demo clinic · Sample records</p><div class="labgrid"><div class="labtile">Appointments<strong>24</strong></div><div class="labtile">Checked in<strong>8</strong></div><div class="labtile">Pending<strong>6</strong></div></div><div class="labchart" aria-label="Illustrative weekly appointment chart">${[35, 70, 48, 90, 60, 80, 55].map((v, i) => `<i style="height:${v}%;animation-delay:${i * .06}s"></i>`).join('')}</div><button id="labfilter">${filter ? 'Show all appointments' : 'Show pending only'}</button><div>${[['Patient A', 'Pending'], ['Patient B', 'Checked in'], ['Patient C', 'Pending']].filter(a => !filter || a[1] === 'Pending').map(a => `<div class="labrow"><b>${a[0]}</b><span class="labpill">${a[1]}</span></div>`).join('')}</div>`; document.getElementById('labfilter').onclick = () => {filter = !filter; show(k)}} if (k === 'tasks') {body.innerHTML = `<h3>Project workspace</h3><p>${tasks.filter(t => t[1]).length} of ${tasks.length} tasks complete</p><div style="height:8px;background:#eee8fa;border-radius:9px;overflow:hidden"><div style="height:100%;background:#7041d8;width:${tasks.filter(t => t[1]).length / tasks.length * 100}%"></div></div>${tasks.map((t, i) => `<div class="labrow"><span>${esc(t[0])}</span><button data-task="${i}">${t[1] ? 'Completed ✓' : 'Mark complete'}</button></div>`).join('')}<form class="labinput" id="taskform" style="margin-top:20px"><input aria-label="New task" placeholder="Add a task" required maxlength="100"><button class="primary">Add</button></form>`; body.querySelectorAll('[data-task]').forEach(b => b.onclick = () => {tasks[+b.dataset.task][1] = !tasks[+b.dataset.task][1]; show(k)}); document.getElementById('taskform').onsubmit = e => {e.preventDefault(); let v = e.target.querySelector('input').value.trim(); if (v) {tasks.push([v, false]); show(k)} }} if (k === 'chat') {body.innerHTML = `<h3>Team conversation</h3><p>Local messaging simulation</p><div class="labchat">${messages.map(m => `<div class="bubble ${m[1] ? 'mine' : ''}">${esc(m[0])}</div>`).join('')}</div><form class="labinput" id="chatform"><input aria-label="Message" placeholder="Type a message" required maxlength="300"><button class="primary">Send</button></form>`; document.getElementById('chatform').onsubmit = e => {e.preventDefault(); let v = e.target.querySelector('input').value.trim(); if (v) {messages.push([v, true]); show(k)} }} if (k === 'api') {body.innerHTML = '<h3>Request lifecycle</h3><p>Follow a simulated request through the application stack.</p><div class="labflow"><div class="labnode">Angular<br>Frontend</div><span>→</span><div class="labnode">ASP.NET Core<br>REST API</div><span>→</span><div class="labnode">SQL Server<br>Database</div></div><button class="primary" id="runapi">Run sample request</button><p class="labstatus" role="status"></p>'; document.getElementById('runapi').onclick = async () => {let id = ++run; let nodes = [...body.querySelectorAll('.labnode')], status = body.querySelector('.labstatus'); for (let i = 0; i < 3; i++) {if (id !== run) return; nodes.forEach((n, j) => n.classList.toggle('lit', i === j)); status.textContent = ['GET /api/tasks', 'Processing request…', 'Reading sample records…'][i]; await new Promise(r => setTimeout(r, 550))} if (id === run) {nodes.forEach(n => n.classList.remove('lit')); status.textContent = '200 OK · Sample response received (simulated)'} }} } tabs.forEach(t => t.onclick = () => show(t.dataset.demo)); show('ehr')})();
+  </script>
+  <script>(() => {const stage = document.querySelector('.device-stage'), devices = [...stage.querySelectorAll('.device')]; let x = 0, y = 0, px = 0, py = 0, q = 0; stage.addEventListener('pointermove', e => {let r = stage.getBoundingClientRect(); x = (e.clientX - r.left) / r.width - .5; y = (e.clientY - r.top) / r.height - .5}); stage.addEventListener('pointerleave', () => {x = y = 0}); function frame() {let r = stage.getBoundingClientRect(), v = Math.max(0, Math.min(1, (innerHeight - r.top) / (r.height * .8))); q += (v - q) * .075; px += (x - px) * .06; py += (y - py) * .06; devices.forEach((d, i) => {let side = i === 1 ? -1 : i === 2 ? 1 : 0; d.style.transform = `translate3d(${side * (1 - q) * 55 + px * side * 14}px,${(1 - q) * (i ? 115 : 65) + py * 8}px,0) rotateY(${side * (-12) + px * 5}deg) rotateZ(${side * 3}deg)`}); stage.style.setProperty('--grow', q > .35 ? 1 : 0); requestAnimationFrame(frame)} frame()})();</script>
 </body>
+
 </html>
